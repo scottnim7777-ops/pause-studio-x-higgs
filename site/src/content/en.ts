@@ -169,6 +169,25 @@ export const consultPreset: Record<string, { type: string; field?: string; value
   video: { type: 'AI video ads' },
 };
 
+export const beyond = {
+  eyebrow: 'BEYOND TEMPLATES',
+  title: ['Not just how it looks.', 'How it works for you.'],
+  lead: 'A template lets you change the design, but its features only move inside a fixed frame.\nPAUSE writes the code itself instead of using a template, so we build the features your business needs from the start.',
+  tplLabel: 'With a template',
+  items: [
+    { title: 'List once, sell everywhere', desc: 'Add a product to your own store and it is listed on Amazon, eBay and your other sales channels automatically. Change a price or a stock count in one place and every channel follows.', tpl: 'You list each channel by hand, or pay for a connector plugin for each one.' },
+    { title: 'The work after the order, done for you', desc: 'The moment an order arrives, shipping details, tracking messages, accounting sheets and reports are created for you.', tpl: 'Most of the work after an order is still yours, or one more plugin.' },
+    { title: 'An admin screen that works like your business', desc: 'Staff permissions, prices by customer, and one view of sales and stock, built around how you actually run things.', tpl: 'You adapt your routine to a fixed admin screen.' },
+    { title: 'An app on the phone, without the app store', desc: 'A web app your staff or customers install on their phone: order taking, stock checks, bookings and loyalty points.', tpl: 'An app is a separate project with a separate budget.' },
+    { title: 'Repeat work handled by AI', desc: 'First replies to enquiries, product descriptions, review responses and email sorting happen automatically, and you step in only when it matters.', tpl: 'You get only the features the plugin happens to offer.' },
+    { title: 'Connected to the tools you already use', desc: 'Your POS, accounting software, couriers, SMS and WhatsApp messages, Google Sheets and more.', tpl: 'Only the tools someone has already written a plugin for.' },
+  ] as { title: string; desc: string; tpl: string }[],
+  closeTitle: ['Told "we cannot do that"', 'somewhere else?'],
+  closeLead: 'Templates run out of room. Some features are not possible, and every extra plugin adds a cost. Some of our clients came to PAUSE for exactly that reason. Because we write the code ourselves, we build the feature you need from the start.',
+  note: 'Pricing depends on the scope of each feature. We confirm it on your quote after a free consultation.',
+  cta: 'Talk about the feature you need',
+};
+
 export const pricing = {
   eyebrow: 'PRICING',
   title: 'Website pricing',

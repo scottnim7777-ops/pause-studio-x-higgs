@@ -1412,3 +1412,19 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .fx :lang(en) .gone .g-t, .fx .gone:lang(en) .g-t { clip-path: polygon(-5% -10%, 105% -10%, 105% 46%, -5% 82%); }
 .fx :lang(en) .gone .g-b, .fx .gone:lang(en) .g-b { clip-path: polygon(-5% 82%, 105% 46%, 105% 110%, -5% 110%); }
 .fx :lang(en) .gone::after { top: 82%; }
+
+/* ───────── 템플릿으로는 안 되는 일(BEYOND TEMPLATES) ───────── */
+.beyond { padding-top: 0; }
+.by-in { border-top: 1px solid var(--paper-line); padding-top: var(--sec-pad); }
+.by-list { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--paper-line); }
+.by-item { padding: clamp(28px, 2.4vw, 44px) clamp(20px, 2vw, 40px) clamp(28px, 2.4vw, 44px) 0; border-bottom: 1px solid var(--paper-line); }
+.by-item:nth-child(even) { padding-left: clamp(20px, 2vw, 40px); padding-right: 0; border-left: 1px solid var(--paper-line); }
+.by-item .idx { font-family: var(--f-text-md); font-weight: var(--w-text-md); font-size: var(--fs-label); letter-spacing: .16em; opacity: .55; }
+.by-item .h3 { margin-top: 14px; }
+.by-desc { margin-top: 14px; color: var(--on-paper-2); }
+.by-tpl { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--paper-line); display: grid; gap: 4px; font-size: .94em; color: var(--on-paper-2); }
+.by-tpl span { font-family: var(--f-text-md); font-weight: var(--w-text-md); font-size: var(--fs-label); letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+.by-close { margin-top: clamp(56px, 5vw, 96px); display: grid; gap: clamp(16px, 1.4vw, 26px); justify-items: start; }
+.by-close p { max-width: 40em; color: var(--on-paper-2); }
+.by-close .by-note { font-size: .92em; opacity: .75; }
+@media (max-width: 899px) { .by-list { grid-template-columns: 1fr; } .by-item:nth-child(even) { padding-left: 0; border-left: 0; } .by-item { padding-right: 0; } }

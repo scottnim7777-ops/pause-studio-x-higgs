@@ -304,6 +304,19 @@ function compare() {
 </section>`;
 }
 
+/* ───────── 템플릿으로는 안 되는 일: 판매처 동시 등록·업무 자동화·웹앱 같은 실제 기능으로 차별성(2026-11-30) ───────── */
+function beyond() {
+  const b = C.beyond;
+  const items = b.items.map((x, i) => `<li class="by-item rv" style="--d:${(i % 2) * 0.08}s"><span class="idx">${String(i + 1).padStart(2, '0')}</span><h3 class="h3">${esc(x.title)}</h3><p class="by-desc">${esc(x.desc)}</p><p class="by-tpl"><span>${esc(b.tplLabel)}</span>${esc(x.tpl)}</p></li>`).join('');
+  return `<section class="sec sec-paper beyond" id="beyond" aria-labelledby="beyond-title">
+  <div class="wrap by-in">
+    <header class="sec-head"><p class="eyebrow rv">${esc(b.eyebrow)}</p><h2 class="h2 rv" id="beyond-title">${lines(b.title)}</h2><p class="lead rv" style="--d:.1s">${nl(b.lead)}</p></header>
+    <ol class="by-list">${items}</ol>
+    <div class="by-close rv"><h3 class="h3">${lines(b.closeTitle)}</h3><p>${esc(b.closeLead)}</p>${consultBtn(b.cta, 'btn btn-solid', 'enterprise')}<p class="by-note">${esc(b.note)}</p></div>
+  </div>
+</section>`;
+}
+
 /* ───────── 웹사이트 요금: STARTER · BUSINESS · ENTERPRISE(견적서), 그 플랜만의 기능은 위에 크게(+), 다른 플랜과 같은 기능은 체크 목록으로 또렷하게 ───────── */
 function planCard(pl: KO.Plan, i: number) {
   const p = C.pricing;
@@ -696,7 +709,7 @@ export function renderBody(lang: Lang = 'ko') {
     header(),
     '<main id="main">',
     hero(), work(), why(), who(),
-    chapter('website'), compare(), pricingSec(), fee(), processSec(),
+    chapter('website'), compare(), beyond(), pricingSec(), fee(), processSec(),
     chapter('video'), film(), videoPricing(),
     faqSec(), manifesto(), contactSec(),
     '</main>',

@@ -80,3 +80,34 @@
 - 2026-11-09: Neon(pause-analytics, free_v3) 연결·ADMIN_PASSWORD(Production·Preview) 등록 완료, 미리보기 배포에서 저장·로그인·통계 확인. Vercel 무료 플랜 함수 12개 한도 때문에 관리자 API는 /api/admin?a=login|logout|stats|links 하나(지금 함수 11개 — 더 늘리면 배포 실패). 실제 배포(--prod)는 자동 모드가 막아 사용자가 실행.
 - 2026-11-09 실제 배포 완료(dpl_GFJ7WWRfX7J2HxA9nUoTc9eeQzBd): 첫 화면 200, /admin 200, 로그인 200, 로그인 없는 통계 401, CSS 파일 이름 일치. 로그인 요청의 필드 이름은 `password`.
 - 2026-11-12 화면을 쉽게 다시 짬(사용자: "내용은 많은데 눈에 안 들어와", "직접 접속이 뭐야"): 몇 명 → 어디서 → 내 광고 글 → 나라 → 최근 들어온 사람, 단위는 '명', 나머지는 '더 자세히'에 접음. 실제 배포 완료(dpl_ALRFpWfVFEhGjT7t7FDYqGWs3vwn). 사용자가 `!`로 배포할 때 'Not authorized'가 두 번 났다가 다시 하니 됨. 줄은 절대 경로로 줘야 함(셸 위치가 바뀜).
+
+## 2026-11-28~30 — ChatGPT 입점 · 미국 노출 · 외부 등록 · 광고 전략 (직장에서 이어서)
+**상세 기록: `docs/CHATGPT_BUSINESS.md`(입점·Bing·Clutch 진행 로그), `docs/AD_HOOK_STRATEGY.md`(광고 전략), `docs/COPY_BEYOND_TEMPLATES.md`(기능 카드 문구 초안, 사이트 미적용).**
+
+### 완료한 것
+- **ChatGPT Business Hub**: Pause Studio(75 Victoria St West, Auckland) 소유권 신청 → 도메인 인증(Cloudflare TXT) → Persona 승인(MyNZBN 로그인 상세 PDF로 통과) → 프로필 입력(카테고리 웹 디자이너+광고·마케팅 대행사, 영어 소개 266자, 웹사이트 pause8studio.com/en 인증, info@ 이메일 인증, 사진 4장, 영업시간 월~금 9~17시 NZ). 파란 체크 확인. ChatGPT 로그인 계정은 **cosmic0602021@gmail.com**(심사 메일도 여기).
+- **사이트(배포 완료)**: llms.txt, robots.txt(OAI-SearchBot·ChatGPT-User·Bingbot 허용), 서비스 지역에 한국 추가, IndexNow 키 파일, Bing 인증 meta 태그, 미국 도시 페이지 13곳(LA·NY·애틀랜타 + 시카고·휴스턴·댈러스·샌프란시스코·시애틀·샌디에이고·마이애미·보스턴·오스틴·워싱턴DC). `vite.config.ts`에 새 도시 입력 추가 필수.
+- **Bing 웹마스터**: scottnim7777 Google 로그인, meta 방식 인증, 사이트맵 제출, IndexNow 13개 URL 전송.
+- **Clutch 무료 프로필**: 생성(심사 중, Unpublished). 유료 Verified($499/년)는 안 함. 서비스 Web Design 60%·Video Production 40%(임의 값).
+
+### 막힌 것 / 남은 일
+- **권한 분류기가 계정 생성·DNS 저장·배포를 가끔 거부**. 사용자가 `/permissions`에서 `Bash(ego-browser nodejs:*)` 허용을 추가하겠다고 함(적용 여부 미확인). 거부되면 우회하지 말고 사용자에게 안내. DNS는 Cloudflare 대시보드 UI 또는 사이트 파일(meta) 방식으로 대체.
+- 남은 외부 등록: **DesignRush**(`designrush.com/submit/agency`, 이메일·비밀번호 가입, 미완), LinkedIn 회사 페이지, Bing Places, Crunchbase. 무료만(사용자: 돈 안 씀).
+- ChatGPT **에이전트 빌더**는 "아직 사용할 수 없음"(업종별 순차 제공). 열리면 게시.
+- 온라인 서비스 업체로 **별도 목록 등록**은 중복 위험으로 보류(사용자 결정 대기).
+- **실제 고객 후기** 받기(Clutch "Request a Review", 구글). 가짜 후기 금지.
+- Cloudflare DNS에 남은 TXT: `openai-business-profile` 1개(필요), `openai-business-claim` 2개(지워도 됨).
+- myIR(세무) 로그아웃 확인 못 함 → 사용자에게 직접 로그아웃 부탁함.
+- 받은편지함에서 **제가 보내지 않은 미국 업체 대상 영업 메일 십수 통**(Scott Ye 명의, 11/30 새벽)이 보냄. 사용자 지시인지 확인 필요(자동화·다른 세션 가능성). Neon 81%·Vercel 배포 저장공간 75% 경고도 있음.
+
+### 광고·사이트 내용 전략(논의 중, 사이트 수정 금지)
+- 사용자 결정: **"이미 만들어진 웹사이트는 수정하지 마. 절대 배포 금지. 확실해지면 사용자가 수정하라고 말함"**. 소스에 넣었던 BEYOND TEMPLATES 섹션은 되돌림(커밋 cb95160), 라이브 사이트에는 없음.
+- 핵심 차별: 주문 연동은 템플릿도 됨. 진짜 차이는 **직접 코딩**이라 템플릿 위에서 안 되는 것(판매처 동시 등록 네이버·쿠팡·아마존, 주문 뒤 업무 자동화, 전용 관리 화면, 웹앱, AI, 기존 프로그램 연동)과 플러그인 월 비용이 없다는 것. "맞춤 제작"이라는 말은 쓰지 않음. 디자인 비교 슬라이더는 유지(사용자가 좋다고 함).
+- 갈아탄 고객 이야기는 사실만(업종·인용·숫자 지어 쓰지 않음).
+- 유튜브 방법론 적용: 광고(썸네일)=약속 1개 → 첫 화면이 약속을 바로 증명 → 기대보다 큰 보상(증거·노력·자신감·사례) → 가격은 그 뒤. 약속 3종(A 능력 주력, B 가격 구조, C 영상)과 첫 화면·측정 계획은 `docs/AD_HOOK_STRATEGY.md`.
+- 다음 단계(사용자가 "시작"이라 한 뒤): 구글 검색 광고 문구만 먼저 입력(사이트 변경 없음) → 광고용 첫 화면 구성안 미리보기(배포 없이) → 승인 시 반영·별도 지시로 배포.
+
+### 환경 메모
+- ego-browser는 Windows PowerShell에서 .mjs 파일 또는 bash heredoc 사용. 작업 공간 101번 등은 종료됐을 수 있음(새로 만들기). 로그인 필요한 단계(Cloudflare·Bing·Clutch)는 브라우저 프로필 'Scott'에 로그인 유지돼 있음.
+- 배포 명령: `cd site && npm run build && node scripts/vercel.mjs && vercel deploy --prebuilt --prod --scope scottnim7777-4767s-projects` (retry 요청이 나오면 한 번 더). **사용자 명시 지시 없이는 배포하지 않는다.**
+- 이 PC에는 Playwright가 없어 tests/*.cjs 실행 불가 → 타입 검사(`npm run typecheck`)와 ego-browser 로컬 미리보기(`python -m http.server`로 dist)로 대체.

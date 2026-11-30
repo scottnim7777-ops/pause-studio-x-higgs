@@ -49,3 +49,11 @@
 - 입력: PAUSE Studio, https://pause8studio.com/en, info@pause8studio.com, 2026 설립, Freelancer(1인), 태그라인, 설명 737자, 로고(icon-512.png), 최소 프로젝트 $1,000+, 시간당 N/A, 본사 75 Victoria Street West Auckland 1010(위치 검증 7~10 영업일), 서비스 Web Design 60% + Video Production 40%.
 - 상태: Profile status Unpublished(Clutch 심사 중). 후기는 실제 고객에게서만 받음(Request a Review).
 - 남은 외부 등록: DesignRush, LinkedIn 회사 페이지, Bing Places, Crunchbase. 각각 가입 시 사용자가 'Google로 계속' 한 번 눌러야 함(권한 분류기가 계정 생성을 막음).
+
+## 2026-11-30 AI 검색 노출 작업 (이 PC, 사이트 수정·배포 없음)
+최종 소개글(docs/DIRECTORY_COPY.md '차별화 버전')과 로고로 외부 프로필을 통일.
+- 로고 PNG: `drafts/v37/pause-logo-1200.png`(사이트 logo-cream.svg를 #0C0C0B 정사각형 위에, 1200px). 만든 방법: ego-browser로 HTML 렌더 후 Pillow로 자름.
+- **ChatGPT Business Hub**: 소개글을 최종 짧은 소개(287자)로 교체 완료, 사진 첫 번째를 새 로고로 교체(5장). (사진 순서 변경 버튼은 hover 전용이라 DOM click으로 실행)
+- **Clutch**: 슬로건(38자)·설명(952자)·로고 교체 완료, 공개 프로필(clutch.co/profile/pause-studio)에서 새 문구 확인. 프로필 상태는 Published.
+- **Google 비즈니스 프로필**(scottnim7777 계정 관리, 검색에서 "Pause Studio" → 프로필 수정): 옛 설명("선결제 없음, 마음에 안 들면 비용 없음")이 현재 정책과 달라 최종 소개글(537자, 한도 750)로 교체. 영업시간이 24시간으로 표시되던 것을 월~금 9~17시로 수정(Google 영업시간 생성 입력칸에 한국어 문장 입력). 보조 카테고리 소프트웨어 회사·영상 제작 업체·마케팅 대행업체 추가. 웹사이트를 `https://pause8studio.com/en`으로 변경. 로고·표지 사진 업로드. 모두 Google 검토 대기(최대 10분 + 반영 지연).
+- DesignRush는 직장 PC 세션에서 제출함(로그인 정보는 사용자가 앎). 이 PC 브라우저에는 로그인 안 돼 있음.

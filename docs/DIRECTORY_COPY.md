@@ -42,22 +42,22 @@ Free consultation: message us on WhatsApp at +64 20 488 7198 or email info@pause
 - Industries: 실제 포트폴리오 업종만 고른다(여행·유학원, 식당, 미용실, 건강식품, 핀테크 앱, 병원·호스피스, 타투 스튜디오, 냉동설비)
 - 후기: **가짜 후기·직접 쓴 후기는 넣지 않는다.** Clutch는 실제 고객이 인터뷰·후기를 남기는 방식이라, 기존 고객 2~3명에게 부탁해서 받는다.
 
-## 차별화 버전 (2026-11-30, 외부 프로필 전용: 사이트에는 적용하지 않음)
-"맞춤 제작/bespoke/custom/brand-focused"는 모든 업체가 쓰는 말이라 증거가 안 된다. 아래는 "직접 코딩 · 템플릿·플러그인 아님 · 템플릿으로 안 되는 일 · 월 $0"로 바꾼 문구다. 위의 기본 정보(NAP)는 그대로, 소개 글만 이 버전으로 교체한다. 영어 글에는 하이픈·줄표·별표를 쓰지 않는다.
+## 차별화 버전 (2026-11-30 최종, 외부 프로필 전용)
+"맞춤 제작/bespoke/custom/brand-focused"는 모든 업체가 쓰는 말이라 증거가 안 된다. "직접 코딩 · 템플릿으로 안 되는 일 · 호스팅·유지보수 무료 · 플러그인 비용 없음"으로 바꾼 3인칭 소개다. "어디에 있든" 같은 말은 쓰지 않고 서비스 국가를 이름으로 적는다(US, New Zealand, South Korea, Japan). 기본 정보(NAP)는 그대로 둔다. 영어 글에는 하이픈·줄표·별표를 쓰지 않는다. "추가 비용 없음"은 스튜디오에 내는 비용으로 한정한다(도메인·카드 수수료·외부 유료 서비스는 별도).
 
-- 슬로건(DesignRush 45자 이내, 44자): We write the code. No templates, $0 monthly.
-- 짧은 소개(295자 이내, 279자): An Auckland studio where the founder writes the code for every site by hand. No templates, no plugins. So we can build what templates can't: list once and sell on every channel, automate the work after an order, your own admin screen or installable web app. Pay once, $0 monthly.
-- 긴 소개(968자 이내, 828자):
+- 슬로건(DesignRush 45자 이내, 38자): Websites that do what templates can't.
+- 짧은 소개(295자 이내, 287자): PAUSE Studio builds websites for businesses in the US, New Zealand, South Korea and Japan that have outgrown templates. The founder writes the code in-house, so automation, integrations, admin tools and web apps come built in. One payment: free hosting, free maintenance, no plugin fees.
+- 긴 소개(968자 이내, 952자):
 
-PAUSE Studio is an Auckland studio where the founder writes the code for every website by hand. We don't use templates or plugins, so a feature is never answered with "that can't be done", and you never pay monthly plugin fees.
+PAUSE Studio builds websites and web apps for businesses that have outgrown templates, serving the US, New Zealand, South Korea, Japan and beyond. Its founder writes the code by hand instead of stacking template plugins, and that changes what a website can do.
 
-What templates can't do, we build: list a product once and it appears on every sales channel, automate the work after an order (shipping, messages, accounting sheets), your own admin screen, a web app your team installs on their phone, AI that handles repeat work, and links to the tools you already use.
+Template sites work within a fixed set of features. PAUSE builds around how the business actually runs: workflows that start on their own when a customer acts, connections to the software a business already uses, admin screens shaped to the team, web apps installed on a phone, and AI that takes over repetitive tasks. Template builds often manage these only with paid plugins, or not at all.
 
-You pay once for the build. No basic monthly fee to PAUSE Studio, and hosting and maintenance are included free. Websites from USD $1,990, business sites with bookings, orders and payments from USD $4,490.
+The pricing follows the same principle. One payment for the build, with no additional studio fees after launch: hosting is free, maintenance is free, and because everything is built in-house there are no plugin fees. Websites start at USD $1,990. English and Korean. Based in Auckland, New Zealand.
 
-English and Korean. Free consultation: WhatsApp +64 20 488 7198 or info@pause8studio.com.
+- "Best for"로 뽑히길 바라는 문장: Best for businesses that need automation or features template sites can't handle.
 
-적용 대상: ChatGPT Business Hub 소개, DesignRush, Clutch, 구글 프로필, LinkedIn 회사 페이지, Bing Places. 로고는 사이트와 같은 `site/public/brand/logo-cream.svg`를 어두운 배경에 얹은 PNG로 통일한다.
+적용 대상: ChatGPT Business Hub 소개, DesignRush, Clutch, 구글 프로필, LinkedIn 회사 페이지, Bing Places. 로고는 사이트와 같은 `site/public/brand/logo-cream.svg`를 #0C0C0B 배경에 얹은 PNG로 통일한다. 사이트의 `llms.txt`도 같은 메시지로 교체됨(커밋 42a4e79, 배포 전).
 
 ## 주의
 - Yelp는 해당 나라에 실제 사업장이 있는 업체만 받는다. 뉴질랜드 주소가 지원되는지는 등록 화면에서 확인하고, 안 되면 건너뛴다. 주소를 미국으로 바꿔 넣지 않는다.

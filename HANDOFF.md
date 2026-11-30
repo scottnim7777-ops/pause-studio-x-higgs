@@ -175,3 +175,26 @@
 - 미해결 이전 이슈: 받은편지함에 제가 보내지 않은 미국 업체 대상 영업 메일 십수 통(Scott Ye 명의, 11/30 새벽) 출처 확인 필요, myIR 로그아웃 확인, Neon 81%·Vercel 저장공간 75% 경고.
 - 문서에 비밀번호·키는 적지 않는다.
 
+
+## 2026-11-30 (집 PC, 재부팅 직전 저장) — 진행 중인 주제: "AI 검색 노출 + 외부 프로필 통일" (맨 아래 섹션, 여기부터 이어서)
+**사이트 수정·배포는 하지 않았음(사용자 지시: 확실해지면 사용자가 말함). 아래는 모두 외부 서비스 작업.** 자세한 로그는 `docs/CHATGPT_BUSINESS.md` 맨 아래 "2026-11-30 AI 검색 노출 작업".
+
+### 이번에 끝낸 것 (최종 소개글 `docs/DIRECTORY_COPY.md` '차별화 버전' + 새 로고 `drafts/v37/pause-logo-1200.png`)
+- ChatGPT Business Hub: 소개글(287자) 교체, 사진 첫 번째를 새 로고로(5장). 
+- Clutch: 슬로건·설명·로고 교체, 공개 프로필에서 확인. 프로필 상태 Published.
+- Google 비즈니스 프로필: 옛 설명("선결제 없음…")을 최종 소개글로 교체, 영업시간 24시간 → 월~금 9~17시, 보조 카테고리(소프트웨어 회사·영상 제작 업체·마케팅 대행업체), 웹사이트를 `https://pause8studio.com/en`으로, 로고·표지 사진 업로드. 전부 Google 검토 대기(최대 10분+). **재개하면 구글에서 "Pause Studio" 검색 → 프로필 수정으로 반영 여부 확인.**
+
+### 중단 지점 (Bing Places, 미완)
+- Bing Places(bing.com/forbusiness)에 scottnim7777 Google 로그인으로 들어감. "Google 비즈니스 프로필에서 가져오기"는 **구글 목록을 보기·수정·생성·삭제할 권한을 요구해서 취소**(Chemilife 프로필도 같은 계정이라 위험). 대신 수동 생성으로 진행.
+- 수동 생성 1단계(이름 Pause Studio, 카테고리 웹 디자이너) 까지 입력. 추가 카테고리 입력칸은 한글 입력 때문에 엉뚱한 항목(3D 인쇄 서비스 등)이 선택되므로 **추가 카테고리는 비워 두고 진행**(또는 마케팅 대행사 하나만, 반드시 칩 내용 확인).
+- 2단계 입력값(복사해서 쓰기): 주소1 `75 Victoria Street West` / 도시 `Auckland` / 우편번호 `1010` / 국가 `뉴질랜드`(드롭다운은 한글 이름, 선택 확인) / 전화 `+64 20 488 7198` / 웹사이트 `https://pause8studio.com/en`. 3단계 후 우편·전화 확인 요청이 오면 사용자가 인증. 브라우저 탭이 한 번 멈췄고(renderer hung) 로그인이 풀렸으니 새 탭에서 다시 로그인.
+- 로그인 방법: bing.com/forbusiness → 로그인 → "Google 계정으로 계속하기" → scottnim7777 선택 → 계속(기본 정보만 요구하는 화면).
+
+### 남은 외부 등록 (무료만, 사용자: 돈 안 씀)
+Bing Places 마무리, LinkedIn 회사 페이지, Crunchbase, Sortlist, GoodFirms, Expertise.com, Facebook 페이지, Apple Business Connect. DesignRush는 직장 PC에서 제출됨(심사 중). 계정 생성은 권한 분류기가 막는 경우가 있음. 막히면 우회하지 말고 사용자에게 "Google로 계속" 클릭을 부탁하고, 이후 입력은 제가 이어서 함.
+
+### 그 밖의 대기 항목
+- 직장 PC 문서(`docs/US_VISIBILITY_PLAN.md`, HANDOFF 2026-11-30 직장 섹션)의 다음 할 일: 파일럿 고객 3곳·후기 확보, 매주 질문 20개 측정, `llms.txt` 배포(사용자가 "배포해" 한 뒤 `!`로 직접 실행).
+- 웹사이트 내용 전략(`docs/AD_HOOK_STRATEGY.md`, `docs/COPY_BEYOND_TEMPLATES.md`)은 사용자 "ㅇㅇ" 확인 대기. 사이트 소스 수정·배포 금지.
+- 제가 보내지 않은 미국 업체 영업 메일 십수 통 출처 확인, myIR 로그아웃 확인, Neon 81%·Vercel 저장공간 75% 경고는 계속 미해결.
+- ego-browser 작업 공간은 재부팅하면 사라짐(새 공간 만들기). Chrome 프로필 'Scott'(Profile 2)에 로그인 상태 유지됨.

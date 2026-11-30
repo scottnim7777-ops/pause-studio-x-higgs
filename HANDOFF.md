@@ -107,6 +107,9 @@
 - 유튜브 방법론 적용: 광고(썸네일)=약속 1개 → 첫 화면이 약속을 바로 증명 → 기대보다 큰 보상(증거·노력·자신감·사례) → 가격은 그 뒤. 약속 3종(A 능력 주력, B 가격 구조, C 영상)과 첫 화면·측정 계획은 `docs/AD_HOOK_STRATEGY.md`.
 - 다음 단계(사용자가 "시작"이라 한 뒤): 구글 검색 광고 문구만 먼저 입력(사이트 변경 없음) → 광고용 첫 화면 구성안 미리보기(배포 없이) → 승인 시 반영·별도 지시로 배포.
 
+### 미국 노출 계획(2026-11-30 확정)
+상세는 `docs/US_VISIBILITY_PLAN.md`. 1순위 미국 한인+미국 일반, 후기 보낼 고객 아직 없음(파일럿 3곳으로 첫 후기 확보). 도시 일반 질문은 후기 부족으로 아직 안 나옴(한국어 뉴욕·LA 질문 확인). 외부 프로필 문구는 `docs/DIRECTORY_COPY.md` '차별화 버전'으로 교체 예정, 로고는 logo-cream.svg를 #0C0C0B 배경에 얹은 PNG. DesignRush는 2026-11-30 제출(심사 중, 시간당 $50·고객 ChillenQ/Chemilife/NZ Go Tour는 임시 입력이라 사용자 확인 필요).
+
 ### 환경 메모
 - ego-browser는 Windows PowerShell에서 .mjs 파일 또는 bash heredoc 사용. 작업 공간 101번 등은 종료됐을 수 있음(새로 만들기). 로그인 필요한 단계(Cloudflare·Bing·Clutch)는 브라우저 프로필 'Scott'에 로그인 유지돼 있음.
 - 배포 명령: `cd site && npm run build && node scripts/vercel.mjs && vercel deploy --prebuilt --prod --scope scottnim7777-4767s-projects` (retry 요청이 나오면 한 번 더). **사용자 명시 지시 없이는 배포하지 않는다.**

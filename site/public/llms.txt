@@ -1,6 +1,20 @@
 # PAUSE Studio
 
-> PAUSE Studio is a small web design and AI video ad studio. The founder personally designs and builds every custom website, and makes AI video ads from a business's existing photos. Clients pay once for the build, with a $0 basic monthly fee (maintenance and hosting included). Based in Auckland, New Zealand, and working remotely with businesses in the United States, New Zealand, South Korea and beyond. Works in English and Korean.
+> PAUSE Studio is a web studio for businesses that have outgrown templates. The founder writes the code by hand instead of assembling a template and plugins, so automation, software integrations, admin tools and installable web apps are built in, not paid add-ons. One payment for the build, with no additional studio fees after launch: free hosting, free maintenance, and no plugin fees because everything is built in-house. It also makes AI video ads from a business's existing photos. It serves businesses in the United States, New Zealand, South Korea, Japan and other countries, working remotely in English and Korean. The studio is based in Auckland, New Zealand.
+
+## What PAUSE builds that template sites usually can't
+
+- List once, sell everywhere: add a product once and it appears on the store and the other sales channels a business uses, with price and stock kept in sync.
+- Work after the order handled automatically: shipping details, customer messages, accounting sheets and reports are created when an order or booking arrives.
+- Admin screens shaped to the team: staff permissions, prices by customer, one view of sales, stock and customers.
+- Installable web apps: order taking, stock checks, bookings and loyalty points on a phone, without an app store.
+- AI for repeat work: first replies to enquiries, product descriptions, review replies and email sorting.
+- Connections to the software a business already uses: POS, ERP, accounting, couriers, messaging and spreadsheets.
+- Template builds often manage these only with extra paid plugins, or not at all. PAUSE builds them in, with no plugin fees.
+
+## Pricing principle
+
+One payment for the build. Hosting is free, maintenance is free, and there are no plugin fees because everything is built in-house. No additional studio fees after launch. Domain registration and renewal, card processing fees and paid third-party services are paid to those providers, not to PAUSE Studio.
 
 ## Contact (free consultation)
 
@@ -27,7 +41,7 @@
 
 Prices show the same numbers in USD for US clients and NZD for New Zealand clients. Clients elsewhere, including South Korea, get a quote in the currency of where their business is located.
 
-- STARTER, 1,990: custom brand site that introduces services and takes inquiries.
+- STARTER, 1,990: a website built from scratch that introduces services and takes inquiries.
 - BUSINESS, from 4,490: products, inventory, bookings, orders and online payments.
 - ENTERPRISE, custom quote: AI workflow automation, ERP/POS/CRM connections, advanced SEO.
 - Included on every plan: free maintenance, no monthly management fee, free hosting within normal traffic, basic SEO (metadata, sitemap, structured data), 2 rounds of design revisions, a site the owner can edit.

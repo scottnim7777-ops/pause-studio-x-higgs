@@ -13,7 +13,8 @@ ROOT = HERE.parent.parent
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 FPS = 100 / 3          # GIF 한 장 30ms
 DUR = 6.0
-N = round(FPS * DUR)
+SPEED = 1.3          # 목록에서 눈에 띄게 1.3배속(한 바퀴 약 4.6초)
+N = round(FPS * DUR / SPEED)
 S, G = 400, 5
 START_AT = 1.0         # 첫 장 = 주황 바탕 "안 돼요?"가 다 보인 순간
 
@@ -47,7 +48,7 @@ const GAP0=(375.24-480.62)*K+L.cy, GAP1=(597.45-480.62)*K+L.cy;
 const chars=(s,c)=>[...s].map(ch=>ch==' '?`<i style="width:.3em"></i>`:`<i class="${c}">${ch}</i>`).join('');
 document.fonts.ready.then(()=>{
  document.querySelectorAll('.f').forEach((el,i)=>{
-  const t=((+el.dataset.i)/FPS+T0)%%DUR;
+  const t=((+el.dataset.i)/FPS*%(speed)f+T0)%%DUR;
   el.innerHTML=`<div class="L a"><div class="t">${chars('안 돼요?','x')}</div></div>
    <div class="ink"></div><div class="L b"><div class="t">${chars('됩니다.','y')}</div></div>
    <svg class="lg" viewBox="0 0 400 400"><defs><mask id="m${i}" maskUnits="userSpaceOnUse"><rect width="400" height="400" fill="#fff"/><rect class="gap" x="0" width="400" fill="#000"/></mask></defs>
@@ -94,7 +95,7 @@ def render(idx):
     for b in range(0, len(idx), G * G):
         chunk = idx[b:b + G * G]
         tiles = ''.join(f'<div class="f" data-i="{k}"></div>' for k in chunk)
-        html = PAGE % dict(fonts=fonts, gw=S * G, g=G, tiles=tiles, fps=FPS, t0=START_AT, dur=DUR, word=word_path)
+        html = PAGE % dict(fonts=fonts, gw=S * G, g=G, tiles=tiles, fps=FPS, t0=START_AT, dur=DUR, word=word_path, speed=SPEED)
         p = HERE / f'_gif_{b}.html'
         p.write_text(html, encoding='utf8')
         png = HERE / f'_gif_{b}.png'
@@ -113,7 +114,7 @@ def render(idx):
 
 if '--keys' in sys.argv:
     ts = [0.3, 1.0, 1.2, 1.55, 1.75, 2.0, 2.6, 3.45, 3.9, 4.4, 5.0, 5.65]
-    fr = render([round(((x - START_AT) % DUR) * FPS) for x in ts])
+    fr = render([round(((x - START_AT) % DUR) * FPS / SPEED) for x in ts])
     sheet = Image.new('RGB', (S * 3, S))
     for k, f in enumerate(fr):
         sheet.paste(f.resize((S // 2, S // 2)), ((k % 6) * S // 2, (k // 6) * S // 2))

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=block">
+<style>
+:root{--ink:#0C0C0B;--cream:#FCEED8;--paper:#F6EFE4;--org:#F0582A;--mute:#9C958B;--line:#2A2926}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:750px;background:var(--ink);font-family:Pretendard,sans-serif;color:var(--cream);letter-spacing:-.02em;word-break:keep-all}
+.sec{padding:96px 56px}
+.eyebrow{font-size:20px;font-weight:600;color:var(--org);letter-spacing:.02em}
+/* 1 hook */
+.hook{padding:110px 56px 100px}
+.hook .q{font-family:'Noto Serif KR',serif;font-weight:900;font-size:128px;line-height:1.08;margin:34px 0 0;letter-spacing:-.04em}
+.hook .q span{color:var(--org)}
+.hook .s1{font-size:34px;font-weight:600;margin-top:44px;line-height:1.45}
+.hook .s2{font-size:25px;color:#BDB5A8;margin-top:22px;line-height:1.6}
+.hook .s2 b{color:var(--cream);font-weight:700}
+.rule{height:1px;background:var(--line);margin:0 56px}
+/* 2 proof */
+.h2{font-size:46px;font-weight:800;line-height:1.3;margin-top:18px}
+.h2 em{font-style:normal;color:var(--org)}
+.lead{font-size:23px;color:#BDB5A8;margin-top:18px;line-height:1.6}
+.case{margin-top:40px;border-top:1px solid var(--line);padding-top:30px}
+.case .tag{display:inline-block;font-size:18px;font-weight:700;color:var(--ink);background:var(--cream);padding:6px 14px;border-radius:4px}
+.row{display:grid;grid-template-columns:118px 1fr;gap:6px 18px;margin-top:20px;font-size:23px;line-height:1.5}
+.row .k{font-size:17px;font-weight:700;padding-top:4px;letter-spacing:.02em}
+.row .k.t{color:var(--mute)}
+.row .k.p{color:var(--org)}
+.row .v.t{color:var(--mute);text-decoration:line-through;text-decoration-color:#5a554e}
+.row .v.p{color:var(--cream);font-weight:600}
+/* 3 reward */
+.light{background:var(--paper);color:var(--ink)}
+.light .lead{color:#5d5850}
+.big{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shot{border-radius:10px;overflow:hidden;background:#ddd}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.cap{font-size:19px;font-weight:700;margin-top:12px}
+.cap small{display:block;font-size:16px;font-weight:500;color:#7a746b;margin-top:3px}
+.tall{height:520px}
+.stack{height:520px;display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.tall.top img{object-position:top}
+.grid4{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px 16px}
+.grid4 .shot{height:180px}
+.note{margin-top:46px;font-size:27px;font-weight:800;line-height:1.45}
+/* 4 principles */
+.pr{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.pr div{border-top:2px solid var(--org);padding:22px 0 30px}
+.pr div:nth-child(odd){margin-right:14px}.pr div:nth-child(even){margin-left:14px}
+.pr b{display:block;font-size:30px;font-weight:800}
+.pr span{display:block;font-size:19px;color:#BDB5A8;margin-top:8px;line-height:1.5}
+.price{margin-top:30px;border:1px solid var(--line);border-radius:10px;padding:28px 30px}
+.price .r{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;padding:10px 0}
+.price .r+.r{border-top:1px solid var(--line)}
+.price .r b{font-size:30px;font-weight:800}
+.price .r i{font-style:normal;font-size:19px;color:#BDB5A8;margin-left:8px;font-weight:500}
+.fine{font-size:16px;color:var(--mute);margin-top:16px;line-height:1.55}
+/* 5 cta */
+.cta{background:var(--org);color:var(--ink);padding:90px 56px 80px}
+.cta .h2{color:var(--ink);font-size:52px}
+.cta .lead{color:#2b1a12;font-size:25px}
+.box{margin-top:44px;background:var(--ink);color:var(--cream);border-radius:14px;padding:34px;display:grid;grid-template-columns:1fr 170px;gap:28px;align-items:center}
+.box .l div{font-size:18px;color:#BDB5A8;margin-top:18px}
+.box .l div:first-child{margin-top:0}
+.box .l b{display:block;font-size:34px;font-weight:800;color:var(--cream);margin-top:4px;letter-spacing:-.01em}
+.box img{width:170px;height:170px;background:#fff;border-radius:8px;padding:8px}
+.sign{margin-top:40px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+.sign img{height:40px}
+</style></head><body>
+
+<section class="hook">
+  <div class="eyebrow">오클랜드 사장님, 혹시</div>
+  <div class="q">“그건<br><span>안 돼요.”</span></div>
+  <div class="s1">웹사이트 업체에서<br>이 말 들어 보셨나요?</div>
+  <div class="s2">템플릿으로 만들면 기능이 막힙니다. 되더라도 플러그인을 붙이고, 매달 구독료가 늘어납니다.<br><b>PAUSE STUDIO는 처음부터 직접 코딩합니다.</b> 그래서 필요한 기능을 직접 만들어 드립니다.</div>
+</section>
+<div class="rule"></div>
+
+<section class="sec">
+  <div class="eyebrow">이런 기능, 템플릿에선 막힙니다</div>
+  <div class="h2">같은 일,<br><em>사이트가 대신 합니다.</em></div>
+  <div class="case"><span class="tag">식당</span>
+    <div class="row"><div class="k t">템플릿</div><div class="v t">예약 메일 확인하고, 주방에 따로 전달</div>
+    <div class="k p">PAUSE</div><div class="v p">예약이 들어오면 주방 화면에 바로 뜨고, 손님에게 확인 문자가 자동으로 갑니다</div></div></div>
+  <div class="case"><span class="tag">여행사</span>
+    <div class="row"><div class="k t">템플릿</div><div class="v t">견적 문의 받고, 하나하나 계산해서 답장</div>
+    <div class="k p">PAUSE</div><div class="v p">날짜와 인원을 고르면 견적이 자동 계산되어 바로 메일로 나갑니다</div></div></div>
+  <div class="case"><span class="tag">마트 · 쇼핑몰</span>
+    <div class="row"><div class="k t">템플릿</div><div class="v t">판매처마다 상품을 따로 올리고 재고도 따로</div>
+    <div class="k p">PAUSE</div><div class="v p">한 번 올리면 자사몰과 네이버 스마트스토어 등 여러 판매처에 함께 올라가고, 재고도 한곳에서</div></div></div>
+  <div class="case"><span class="tag">직원 업무</span>
+    <div class="row"><div class="k t">템플릿</div><div class="v t">엑셀과 단톡방으로 주문·일정 관리</div>
+    <div class="k p">PAUSE</div><div class="v p">직원 폰에 설치하는 전용 앱 하나로 주문·재고·일정을 관리합니다</div></div></div>
+</section>
+
+<section class="sec light">
+  <div class="eyebrow">말이 아니라 결과물로</div>
+  <div class="h2">템플릿으로는<br>만들 수 없는 것들</div>
+  <div class="lead">PAUSE STUDIO가 직접 개발한 실제 작업입니다.</div>
+  <div class="big">
+    <div><div class="shot tall top"><img src="img/ref10-880.jpg"></div><div class="cap">택시 호출 · 배차 앱<small>앱 설계부터 개발까지</small></div></div>
+    <div><div class="stack"><div class="shot"><img src="img/ref15-880.jpg" style="object-position:left top"></div><div class="shot"><img src="img/ref14-880.jpg"></div></div><div class="cap">토스 핀테크 파트너 앱<small>실시간 데이터 · 차트 화면 개발</small></div></div>
+  </div>
+  <div class="grid4">
+    <div><div class="shot"><img src="img/ref03-880.jpg"></div><div class="cap">한식당</div></div>
+    <div><div class="shot"><img src="img/chillenq-880.jpg"></div><div class="cap">냉장 · 냉동 설비</div></div>
+    <div><div class="shot"><img src="img/ref04-880.jpg"></div><div class="cap">오클랜드 현지 여행사</div></div>
+    <div><div class="shot"><img src="img/ref08-880.jpg"></div><div class="cap">헤어 살롱</div></div>
+  </div>
+  <div class="note">디자인도, 기능도<br>정해진 틀 없이 만듭니다.</div>
+</section>
+
+<section class="sec">
+  <div class="eyebrow">그런데, 비싸지 않을까요?</div>
+  <div class="h2">한 번 내고,<br><em>매달 내지 않습니다.</em></div>
+  <div class="pr">
+    <div><b>제작비 한 번</b><span>만들 때 한 번만 냅니다</span></div>
+    <div><b>월 관리비 $0</b><span>매달 나가는 관리비가 없습니다</span></div>
+    <div><b>호스팅 · 유지보수 무료</b><span>기본 범위 안에서 무료</span></div>
+    <div><b>플러그인 비용 없음</b><span>직접 코딩이라 붙일 플러그인이 없습니다</span></div>
+  </div>
+  <div class="price">
+    <div class="r"><span>STARTER<i>소개 · 문의용 사이트</i></span><b>$1,990</b></div>
+    <div class="r"><span>BUSINESS<i>예약 · 주문 · 결제</i></span><b>$4,490~</b></div>
+    <div class="r"><span>맞춤 개발<i>자동화 · 앱 · 연동</i></span><b>상담 후 견적</b></div>
+  </div>
+  <div class="fine">뉴질랜드 달러 기준. 도메인·카드 결제 수수료 등 외부 서비스 비용은 별도입니다.</div>
+</section>
+
+<section class="cta">
+  <div class="h2">필요한 기능,<br>한 줄만 보내 주세요.</div>
+  <div class="lead">되는지, 어떻게 만드는지, 얼마인지<br>대표가 직접 답해 드립니다. 상담은 무료입니다.</div>
+  <div class="box">
+    <div class="l">
+      <div>카카오톡 ID<b>cosmic0809</b></div>
+      <div>전화 · 문자<b>020 488 7198</b></div>
+      <div>포트폴리오<b>pause8studio.com</b></div>
+    </div>
+    <img src="img/kakao-qr.png">
+  </div>
+  <div class="sign"><span>PAUSE STUDIO · Auckland</span><span>직접 코딩하는 웹사이트</span></div>
+</section>
+</body></html>

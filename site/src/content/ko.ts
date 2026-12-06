@@ -163,24 +163,27 @@ export const app = {
 export const strategy = {
   eyebrow: 'STRATEGY',
   title: ['개발만 하지 않습니다.', '업종에 맞는 수익 증대 전략을', '제시해 드립니다.'],
+  // 2026-12-06 사용자: 전략보다 먼저 대표님의 걱정(공감)부터, 그다음 전략. 전단지는 대표님이 넣는 것(저희는 전략 제안만)
   cases: [
     {
-      key: 'food', label: '음식점', head: '우버이츠·도어대시가 우리 가게 광고판이 됩니다.',
-      steps: ['우버이츠·도어대시로 배달 주문이 들어오면', '"우리 가게 앱에서 주문하면 10% 할인" 전단지를 음식과 함께', '손님은 다음부터 우리 가게 앱에서 직접 주문', '행사·할인 소식은 알림으로 다시 부르기'],
-      end: '수수료 나가던 주문이, 우리 가게 주문이 됩니다.', note: '이런 전략을 대표님 가게에 맞춰 제안해 드립니다.',
-      ph: { app: '배달 앱 주문', order: '우버이츠 · 새 주문', item: '김치찌개 2 · 제육볶음 1', accept: '접수', card: '우리 가게 앱에서 주문하면', pct: '10% 할인', store: '우리 가게', menu: ['김치찌개', '제육볶음', '계란말이'], applied: '앱 할인 10% 적용', btn: '주문하기', done: '주문 완료', push: '이번 주말 2+1 행사', pushS: '앱에서 주문하면 바로 적용돼요' },
+      key: 'food', label: '음식점', pain: '배달 플랫폼 수수료,\n너무 많이 나가시죠?', painSub: '주문은 들어오는데, 남는 건 생각보다 적습니다.',
+      head: '우버이츠·도어대시를 우리 가게 광고판으로',
+      steps: ['우버이츠·도어대시로 배달 주문이 들어오면', '포장할 때 "우리 가게 앱에서 주문하면 10% 할인" 전단지를 함께 넣고', '손님은 다음부터 수수료 없는 우리 가게 앱에서 주문', '할인·행사 소식은 알림으로 보내 다시 부릅니다'],
+      end: '수수료 나가던 주문이, 우리 가게 주문이 됩니다.', note: '',
+      ph: { app: '', order: '새 주문 #1042', item: '김치찌개 2 · 제육볶음 1', accept: '접수', card: '우리 가게 앱에서 주문하면', pct: '10% 할인', store: '우리 가게', menu: ['김치찌개', '제육볶음', '계란말이'], applied: '앱 할인 10% 적용', btn: '주문하기', done: '주문 완료', push: '이번 주말 2+1 행사', pushS: '앱에서 주문하면 바로 적용돼요' },
     },
     {
-      key: 'health', label: '건강기능식품', head: '떨어질 때쯤, 먼저 연락하는 가게.',
-      steps: ['앱을 설치한 손님에게', '새 제품·할인 소식을 알림으로', '드시던 제품이 떨어질 때쯤 재주문 알림', '알림을 눌러 바로 다시 주문'],
-      end: '한 번 산 손님이, 다시 사는 손님이 됩니다.', note: '이런 전략을 대표님 가게에 맞춰 제안해 드립니다.',
+      key: 'health', label: '건강기능식품', pain: '한 번 사고 끝나는 손님,\n아깝지 않으세요?', painSub: '다시 사야 하는 제품인데, 다시 오지 않는 손님이 많습니다.',
+      head: '떨어질 때쯤, 먼저 연락하는 가게로',
+      steps: ['손님 폰에 우리 가게 앱을 설치해 두고', '새 제품·할인 소식은 알림으로', '드시던 제품이 떨어질 때쯤 재주문 알림', '알림을 눌러 바로 다시 주문'],
+      end: '한 번 산 손님이, 다시 사는 손님이 됩니다.', note: '',
       ph: { app: '우리 가게', order: '', item: '', accept: '', card: '', pct: '', store: '우리 가게', menu: ['오메가3 90정'], applied: '', btn: '다시 주문하기', done: '주문 완료 · 내일 도착', push: '드시던 오메가3, 곧 떨어질 때예요', pushS: '눌러서 바로 다시 주문하기', push1: '신제품이 나왔어요', push1S: '앱 회원은 15% 할인' },
     },
   ] as StrategyCase[],
-  more: '다른 업종도 대표님 가게에 맞춰 제안해 드립니다. 상담은 무료입니다.',
+  more: '다른 업종도 대표님 가게에 맞춰 수익 전략을 제안해 드립니다.',
 };
 export type StrategyCase = {
-  key: string; label: string; head: string; steps: string[]; end: string; note: string;
+  key: string; label: string; pain: string; painSub: string; head: string; steps: string[]; end: string; note: string;
   ph: { app: string; order: string; item: string; accept: string; card: string; pct: string; store: string; menu: string[]; applied: string; btn: string; done: string; push: string; pushS: string; push1?: string; push1S?: string };
 };
 

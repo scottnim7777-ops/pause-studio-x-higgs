@@ -701,14 +701,15 @@ const ICON = '/brand/app-icon-192.png'; // 휴대폰 그림 속 가게 앱 아�
 
 function rebuildSec() {
   const r = C.rebuild;
-  const talk = r.talk.map((x, i) => `<li class="rv" style="--d:${i * 0.12}s"><p class="rb-q">“${esc(x.q)}”</p><p class="rb-a">“${esc(x.a)}”</p></li>`).join('');
+  // 업체 대답은 가격 칸의 '베기' 효과(.gone)로 갈라지며 사라지고, 마지막 약속은 형광펜(.mark) — 사이트에 이미 있는 효과 그대로
+  const talk = r.talk.map((x, i) => `<li class="rv" style="--d:${i * 0.12}s"><p class="rb-q">“${esc(x.q)}”</p><p class="rb-a"><span class="gone" data-sp data-dur="1800"><span class="g-t">“${esc(x.a)}”</span><span class="g-b" aria-hidden="true">“${esc(x.a)}”</span></span></p></li>`).join('');
   return `<section class="sec sec-paper rebuild" id="rebuild" aria-labelledby="rebuild-title">
   <div class="wrap rb-grid">
     <header class="sec-head"><p class="eyebrow rv">${esc(r.eyebrow)}</p><h2 class="h2 rv" id="rebuild-title">${lines(r.title)}</h2></header>
     <div class="rb-body">
       <p class="rb-ask rv">${esc(r.ask)}</p>
       <ul class="rb-talk">${talk}</ul>
-      <p class="rb-first rv">${esc(r.first)}</p>
+      <p class="rb-first rv">${inkPhrase(esc(r.first), '처음부터 제대로')}</p>
     </div>
   </div>
 </section>`;
@@ -762,31 +763,34 @@ function appSec() {
 </section>`;
 }
 
-/** 업종별 전략 휴대폰: 4장면(CSS 14초 반복). 음식점 = 배달앱 주문 → 10% 카드 → 우리 앱 주문 → 알림 / 건강식품 = 앱 아이콘 → 신제품 알림 → 재주문 알림 → 다시 주문 */
-function strategyPhone(c: KO.StrategyCase) {
+/** 업종별 전략 무대(장면을 생략하지 않음). 음식점 18초: 우버이츠·도어대시 주문(수수료) → 포장 봉투에 전단지(휴대폰 밖) → 손님 폰: 홈 화면 앱 → 할인 주문 → 완료 → 알림
+ *  건강기능식품 14초: 홈 화면 앱 → 신제품 알림(오늘) → 재주문 알림(30일 뒤) → 다시 주문 → 완료. 움직임은 전부 CSS(.sg-stage) */
+function strategyStage(c: KO.StrategyCase) {
   const p = c.ph;
   const sbar = '<div class="xsb"><span>9:41</span><span class="xsbr"><i></i><i></i><i></i></span></div>';
-  const lock = (title: string, sub: string, cls: string) => `<div class="sg-lock ${cls}"><b class="sg-time">9:41</b><div class="sg-push"><img src="${ICON}" alt=""><div><b>${esc(p.store)}</b><span>${esc(title)}</span><small>${esc(sub)}</small></div><em>${esc(C.app.ph.now)}</em></div></div>`;
+  const lock = (title: string, sub: string, cls: string, when = '') => `<div class="sg-lock ${cls}">${when ? `<span class="sg-when">${esc(when)}</span>` : ''}<b class="sg-time">9:41</b><div class="sg-push"><img src="${ICON}" alt=""><div><b>${esc(p.store)}</b><span>${esc(title)}</span><small>${esc(sub)}</small></div><em>${esc(C.app.ph.now)}</em></div></div>`;
+  const home = (cls: string) => `<div class="sg-home ${cls}"><div class="sg-hg">${'<i></i>'.repeat(9)}<span class="sg-ic"><img src="${ICON}" alt=""><em>${esc(p.store)}</em></span>${'<i></i>'.repeat(6)}</div></div>`;
   const shop = (cls: string, applied: string) => `<div class="sg-shop ${cls}">${sbar}<div class="sg-sh"><span class="xlg">${miniLogo(`sg-${c.key}-${cls}`)}</span><b>${esc(p.store)}</b></div>`
     + `<ul class="sg-menu">${p.menu.map((m) => `<li><i></i><span>${esc(m)}</span><b></b></li>`).join('')}</ul>`
     + `<div class="sg-bar">${applied ? `<span class="sg-off">${esc(applied)}</span>` : ''}<span class="sg-btn">${esc(p.btn)}</span></div><div class="sg-done"><i></i><b>${esc(p.done)}</b></div></div>`;
   const tap = '<div class="sg-tap"><i></i></div>';
   if (c.key === 'food') {
-    return `<div class="pvph sg food" aria-hidden="true"><div class="xscr">`
-      + `<div class="sg-dlv">${sbar}<div class="sg-dh">${esc(p.app)}</div><div class="sg-ord"><span>${esc(p.order)}</span><b>${esc(p.item)}</b><em>${esc(p.accept)}</em></div><div class="sg-ph"><i></i><i></i></div></div>`
-      + `<div class="sg-card"><span>${esc(p.card)}</span><b>${esc(p.pct)}</b><i class="xlg">${miniLogo(`sg-food-card`)}</i></div>`
-      + shop('s3', p.applied) + lock(p.push, p.pushS, 's4') + tap + '</div></div>';
+    const order = (cls: string, brand: string, fee: string) => `<div class="sg-tab ${cls}"><div class="sg-tb"><b>${brand}</b><span>${esc(p.order)}</span></div><div class="sg-tbb"><p>${esc(p.item)}</p><dl><dt>주문 금액</dt><dd>$42.00</dd><dt class="fee">플랫폼 수수료</dt><dd class="fee">−${fee}</dd></dl><em>${esc(p.accept)}</em></div></div>`;
+    return `<div class="sg-stage food" aria-hidden="true">
+      ${order('o1', 'Uber Eats', '$12.60')}${order('o2', 'DoorDash', '$11.80')}
+      <div class="sg-pack"><div class="sg-box"></div><div class="sg-flyer"><span>${esc(p.card)}</span><b>${esc(p.pct)}</b><i class="xlg">${miniLogo('sg-food-flyer')}</i></div><div class="sg-bag"><i></i></div></div>
+      <div class="pvph sg"><div class="xscr">${home('h1')}${shop('s3', p.applied)}${lock(p.push, p.pushS, 's4')}${tap}</div></div>
+    </div>`;
   }
-  return `<div class="pvph sg health" aria-hidden="true"><div class="xscr">`
-    + lock(p.push1 ?? '', p.push1S ?? '', 's2') + lock(p.push, p.pushS, 's3') + shop('s4', '') + tap + '</div></div>';
+  return `<div class="sg-stage health" aria-hidden="true"><div class="pvph sg"><div class="xscr">${home('h1')}${lock(p.push1 ?? '', p.push1S ?? '', 's2', '오늘')}${lock(p.push, p.pushS, 's3', '30일 뒤')}${shop('s4', '')}${tap}</div></div></div>`;
 }
 
 function strategySec() {
   const s = C.strategy;
   const tabs = s.cases.map((c, i) => `<button class="dm-tab" type="button" role="tab" id="sg-tab-${c.key}" aria-controls="sg-${c.key}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''} data-demo-tab>${esc(c.label)}</button>`).join('');
   const panels = s.cases.map((c, i) => `<div class="sg-panel" id="sg-${c.key}" role="tabpanel" aria-labelledby="sg-tab-${c.key}" data-demo-panel${i ? ' hidden' : ''}>
-      ${strategyPhone(c)}
-      <div class="sg-txt"><h3 class="sg-head">${esc(c.head)}</h3><ol class="sgs">${c.steps.map((x, k) => `<li class="k${k + 1}"><i></i><span>${esc(x)}</span></li>`).join('')}</ol><p class="sg-end">${esc(c.end)}</p><p class="sg-note">${esc(c.note)}</p></div>
+      ${strategyStage(c)}
+      <div class="sg-txt"><h3 class="sg-pain">${nl(c.pain)}</h3><p class="sg-psub">${esc(c.painSub)}</p><p class="sg-head">${esc(c.head)}</p><ol class="sgs">${c.steps.map((x, k) => `<li class="k${k + 1}"><i></i><span>${esc(x)}</span></li>`).join('')}</ol><p class="sg-end">${esc(c.end)}</p></div>
     </div>`).join('');
   return `<section class="sec sec-dark strategy" id="strategy" aria-labelledby="strategy-title">
   <div class="wrap">

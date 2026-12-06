@@ -128,19 +128,19 @@ export const strategy = {
   title: ["We don't just build.", 'We plan what works', 'for your kind of business.'],
   cases: [
     {
-      key: 'food', label: 'Restaurants', head: 'Delivery apps become your billboard.',
+      key: 'food', label: 'Restaurants', pain: 'Delivery app fees eating your margins?', painSub: 'The orders come in, but less is left than you would think.', head: 'Delivery apps become your billboard.',
       steps: ['An order comes in through a delivery app', 'Slip in a card: "Order on our app for 10% off"', 'Next time, they order on your app', 'Deals and events go out as alerts'],
       end: 'Orders that paid commission become your own orders.', note: 'The discount and method are set to suit your business.',
       ph: { app: 'Delivery', order: 'New order', item: 'Kimchi stew 2 · Spicy pork 1', accept: 'Accept', card: 'Order on our app for', pct: '10% off', store: 'Your shop', menu: ['Kimchi stew', 'Spicy pork', 'Rolled omelette'], applied: 'App discount 10%', btn: 'Order', done: 'Order placed', push: '2 for 1 this weekend', pushS: 'Applied when you order on the app' },
     },
     {
-      key: 'health', label: 'Health supplements', head: 'The shop that reaches out right before they run out.',
+      key: 'health', label: 'Health supplements', pain: 'Customers who buy once and never come back?', painSub: 'They need to buy again, yet many never return.', head: 'The shop that reaches out right before they run out.',
       steps: ['For customers who installed your app', 'New products and deals as alerts', 'A reorder alert right before they run out', 'Tap the alert and reorder'],
       end: 'One-time buyers become repeat buyers.', note: 'What to send and when is set to suit your business.',
       ph: { app: 'Your shop', order: '', item: '', accept: '', card: '', pct: '', store: 'Your shop', menu: ['Omega-3, 90 caps'], applied: '', btn: 'Reorder', done: 'Ordered · arrives tomorrow', push: 'Running low on your Omega-3?', pushS: 'Tap to reorder', push1: 'New product is here', push1S: '15% off for app members' },
     },
   ],
-  more: 'Other industries too. We will suggest a plan that fits your business. Consultations are free.',
+  more: 'Other industries too. We suggest a revenue plan that fits your business.',
 };
 
 export const why = {

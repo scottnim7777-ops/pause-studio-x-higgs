@@ -1,0 +1,48 @@
+{
+  "label": "st-f2-jeyuk",
+  "endpoint": "higgsfield-ai/soul/cinema",
+  "input": {
+    "prompt": "1:1. Korean spicy stir-fried pork jeyuk bokkeum with onions and sesame in a black rectangular takeout container, on a warm beige linen surface. Real food photography, top-down overhead shot, natural soft window light, shallow depth of field, appetizing, photographic, no text, no logos, no hands, no watermark.",
+    "aspect_ratio": "1:1",
+    "resolution": "1080p",
+    "enhance_prompt": false
+  },
+  "note": "strategy stage photo",
+  "submitted_at": "2026-12-06T08:41:13.295Z",
+  "status": "completed",
+  "history": [
+    {
+      "at": "2026-12-06T08:41:13.824Z",
+      "status": "queued"
+    },
+    {
+      "at": "2026-12-06T08:42:00.486Z",
+      "status": "completed"
+    }
+  ],
+  "request_id": "01a24a83-aea3-7abb-8cc4-574469319d2d",
+  "status_url": "https://api.higgsfield.ai/requests/01a24a83-aea3-7abb-8cc4-574469319d2d/status",
+  "cancel_url": "https://api.higgsfield.ai/requests/01a24a83-aea3-7abb-8cc4-574469319d2d/cancel",
+  "response": {
+    "status": "completed",
+    "request_id": "01a24a83-aea3-7abb-8cc4-574469319d2d",
+    "status_url": "https://api.higgsfield.ai/requests/01a24a83-aea3-7abb-8cc4-574469319d2d/status",
+    "cancel_url": "https://api.higgsfield.ai/requests/01a24a83-aea3-7abb-8cc4-574469319d2d/cancel",
+    "expires_at": "2026-12-13T08:41:47.267807+00:00",
+    "images": [
+      {
+        "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a24a83-aea3-7abb-8cc4-574469319d2d/82e33901-44c8-408a-957d-43727bbb3306.png"
+      }
+    ]
+  },
+  "checked_at": "2026-12-06T08:42:00.484Z",
+  "files": [
+    {
+      "file": "higgsfield\\raw\\st-f2-jeyuk\\st-f2-jeyuk_01.png",
+      "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a24a83-aea3-7abb-8cc4-574469319d2d/82e33901-44c8-408a-957d-43727bbb3306.png",
+      "bytes": 4177458,
+      "sha256": "8f5ef4bc5c3ac5d6aafde8baf19f19f8e95cd1a0006ffc6ddc5dcccd228f9124"
+    }
+  ],
+  "downloaded_at": "2026-12-06T08:44:11.121Z"
+}

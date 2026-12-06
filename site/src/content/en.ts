@@ -94,7 +94,7 @@ export const rebuild = {
     { q: 'Could you change one menu item?', a: 'Edits are extra.' },
     { q: 'Can you add this feature too?', a: "That's an added fee." },
   ],
-  first: "Building your first site? Build it right once, so you never build it twice.",
+  first: "You won't hear that from PAUSE STUDIO.",
 };
 
 export const app = {
@@ -140,6 +140,7 @@ export const strategy = {
       ph: { app: 'Your shop', order: '', item: '', accept: '', card: '', pct: '', store: 'Your shop', menu: ['Omega-3, 90 caps'], applied: '', btn: 'Reorder', done: 'Ordered · arrives tomorrow', push: 'Running low on your Omega-3?', pushS: 'Tap to reorder', push1: 'New product is here', push1S: '15% off for app members' },
     },
   ],
+  example: 'Example industries',
   more: 'Other industries too. We suggest a revenue plan that fits your business.',
 };
 

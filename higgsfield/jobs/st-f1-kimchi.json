@@ -1,0 +1,52 @@
+{
+  "label": "st-f1-kimchi",
+  "endpoint": "higgsfield-ai/soul/cinema",
+  "input": {
+    "prompt": "1:1. Korean kimchi jjigae stew bubbling with tofu, pork and green onion in a black round takeout container, on a warm beige linen surface. Real food photography, top-down overhead shot, natural soft window light, shallow depth of field, appetizing, photographic, no text, no logos, no hands, no watermark.",
+    "aspect_ratio": "1:1",
+    "resolution": "1080p",
+    "enhance_prompt": false
+  },
+  "note": "strategy stage photo",
+  "submitted_at": "2026-12-06T08:41:12.570Z",
+  "status": "completed",
+  "history": [
+    {
+      "at": "2026-12-06T08:41:13.097Z",
+      "status": "queued"
+    },
+    {
+      "at": "2026-12-06T08:41:55.165Z",
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-06T08:41:59.638Z",
+      "status": "completed"
+    }
+  ],
+  "request_id": "01a24a83-abdc-7c61-ad40-2d295d5baef3",
+  "status_url": "https://api.higgsfield.ai/requests/01a24a83-abdc-7c61-ad40-2d295d5baef3/status",
+  "cancel_url": "https://api.higgsfield.ai/requests/01a24a83-abdc-7c61-ad40-2d295d5baef3/cancel",
+  "response": {
+    "status": "completed",
+    "request_id": "01a24a83-abdc-7c61-ad40-2d295d5baef3",
+    "status_url": "https://api.higgsfield.ai/requests/01a24a83-abdc-7c61-ad40-2d295d5baef3/status",
+    "cancel_url": "https://api.higgsfield.ai/requests/01a24a83-abdc-7c61-ad40-2d295d5baef3/cancel",
+    "expires_at": "2026-12-13T08:41:59.269644+00:00",
+    "images": [
+      {
+        "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a24a83-abdc-7c61-ad40-2d295d5baef3/b59492e2-5916-46c6-84ca-c44987fffa65.png"
+      }
+    ]
+  },
+  "checked_at": "2026-12-06T08:41:59.637Z",
+  "files": [
+    {
+      "file": "higgsfield\\raw\\st-f1-kimchi\\st-f1-kimchi_01.png",
+      "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a24a83-abdc-7c61-ad40-2d295d5baef3/b59492e2-5916-46c6-84ca-c44987fffa65.png",
+      "bytes": 5016912,
+      "sha256": "879bf383e23662c8cb4f946bf8e104f25170be938a61665397cb8efc16311820"
+    }
+  ],
+  "downloaded_at": "2026-12-06T08:44:04.747Z"
+}

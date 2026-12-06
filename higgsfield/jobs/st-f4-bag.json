@@ -1,0 +1,52 @@
+{
+  "label": "st-f4-bag",
+  "endpoint": "higgsfield-ai/soul/cinema",
+  "input": {
+    "prompt": "1:1. A plain brown kraft paper takeaway delivery bag with handles standing on a dark wooden restaurant counter, folded top open, black takeout food containers visible inside, warm moody restaurant light, side view at eye level, centered, plain bag with no print. Real product photography, photographic, no text, no logos, no hands, no watermark.",
+    "aspect_ratio": "1:1",
+    "resolution": "1080p",
+    "enhance_prompt": false
+  },
+  "note": "strategy stage photo",
+  "submitted_at": "2026-12-06T08:41:14.922Z",
+  "status": "completed",
+  "history": [
+    {
+      "at": "2026-12-06T08:41:15.397Z",
+      "status": "queued"
+    },
+    {
+      "at": "2026-12-06T08:43:18.576Z",
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-06T08:43:39.389Z",
+      "status": "completed"
+    }
+  ],
+  "request_id": "01a24a83-b4e2-7dcd-bf65-0747e791cd3f",
+  "status_url": "https://api.higgsfield.ai/requests/01a24a83-b4e2-7dcd-bf65-0747e791cd3f/status",
+  "cancel_url": "https://api.higgsfield.ai/requests/01a24a83-b4e2-7dcd-bf65-0747e791cd3f/cancel",
+  "response": {
+    "status": "completed",
+    "request_id": "01a24a83-b4e2-7dcd-bf65-0747e791cd3f",
+    "status_url": "https://api.higgsfield.ai/requests/01a24a83-b4e2-7dcd-bf65-0747e791cd3f/status",
+    "cancel_url": "https://api.higgsfield.ai/requests/01a24a83-b4e2-7dcd-bf65-0747e791cd3f/cancel",
+    "expires_at": "2026-12-13T08:43:26.327439+00:00",
+    "images": [
+      {
+        "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a24a83-b4e2-7dcd-bf65-0747e791cd3f/14980fcd-b812-49f7-902a-cae8bcaa6a0e.png"
+      }
+    ]
+  },
+  "checked_at": "2026-12-06T08:43:39.389Z",
+  "files": [
+    {
+      "file": "higgsfield\\raw\\st-f4-bag\\st-f4-bag_01.png",
+      "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a24a83-b4e2-7dcd-bf65-0747e791cd3f/14980fcd-b812-49f7-902a-cae8bcaa6a0e.png",
+      "bytes": 5008182,
+      "sha256": "333b2b62263574e192ec3c093805b03d5105e2eb543443bfeb886e7d451342c6"
+    }
+  ],
+  "downloaded_at": "2026-12-06T08:44:19.094Z"
+}

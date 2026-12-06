@@ -97,3 +97,4 @@
 - 재작업(화장·볼살·가슴 볼륨 유지 + 필름 질감): qwen edit 3건 중 1장 완료 $0.075(2건 실패 환불) → `model-G2-real2.png`, 로컬 필름 질감 `tools/adv35/filmlook.py` → `model-G2-real2-film.jpg`(무료). 35차 누계 약 $1.05.
 - G3-3 스타일(soul/v2 Nature light 1080p)로 G2 특징 묘사 8장 $0.046 → `drafts/v35/sheet-k.jpg`. 35차 누계 약 $1.10.
 - 36차 카카오 링크 미리보기 배경: grok-imagine-image-2.0 16:9 2장 × $0.06 = **$0.12** (a 채택, 모니터에 Ref.03 화면 합성·로고·글자는 사이트 파일) → `tools/og/`, `site/public/og.jpg`
+| st-f1~f4 (사이트 업종 전략 무대: 김치찌개·제육볶음·계란말이·배달 봉투, 2026-12-06) | higgsfield-ai/soul/cinema | 1080p · 1:1 × 4 | 0.352 | 0.024 |

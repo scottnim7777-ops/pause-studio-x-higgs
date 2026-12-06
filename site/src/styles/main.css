@@ -1555,7 +1555,7 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 
 /* 다시 만드는 이유 */
 .rb-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 120px); align-items: start; }
-.rb-ask { font-size: var(--fs-lead); color: var(--on-paper-2); }
+.rb-ask { font-family: var(--f-display); font-weight: var(--w-display); font-size: var(--fs-h3); line-height: 1.35; letter-spacing: -.02em; color: var(--on-paper); }
 .rb-talk { list-style: none; margin-top: clamp(20px, 2vw, 36px); border-top: 1px solid var(--paper-line); }
 .rb-talk li { padding: clamp(22px, 2vw, 36px) 0; border-bottom: 1px solid var(--paper-line); }
 .rb-q { font-size: var(--fs-body); color: var(--on-paper-3); }
@@ -1563,7 +1563,7 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .rb-first { margin-top: clamp(36px, 3.4vw, 64px); font-family: var(--f-display); font-weight: var(--w-display); font-size: var(--fs-h3); line-height: 1.4; letter-spacing: -.02em; }
 
 /* 앱 설치 */
-.app-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 120px); align-items: center; }
+.app-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 120px); align-items: center; }
 .appsec { --ln: var(--paper-line); --sub: var(--on-paper-2); --sub3: var(--on-paper-3); --hl: var(--hl); }
 .strategy { --ln: var(--cream-line); --sub: var(--cream-2); --sub3: var(--cream-3); --hl: rgba(252, 238, 216, .08); }
 .app-pts { list-style: none; margin-top: clamp(32px, 3vw, 56px); border-top: 1px solid var(--ln); }
@@ -1572,7 +1572,12 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .app-pts p { margin-top: 6px; color: var(--sub); }
 .app-demo { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: stretch; gap: clamp(20px, 1.8vw, 32px); min-width: 0; }
 .app-demo .dm-tabs, .sg-demo .dm-tabs { justify-self: start; }
-.pwdemo { display: grid; grid-template-columns: 212px; justify-content: start; }
+.sg-pick { display: grid; justify-items: start; gap: 10px; }
+.sg-ex { display: flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--sub3); }
+.sg-ex::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+.app-phones { display: grid; grid-template-columns: repeat(2, max-content); gap: clamp(24px, 3vw, 56px); justify-content: center; }
+.pwdemo { margin: 0; }
+.pwdemo figcaption { margin-top: 16px; text-align: center; font-size: var(--fs-small); color: var(--sub3); letter-spacing: .04em; }
 .pws, .sgs { list-style: none; display: grid; gap: 4px; }
 .pws li, .sgs li { display: grid; grid-template-columns: 12px 1fr; gap: 14px; align-items: center; padding: 11px 14px; border-radius: 2px; opacity: .45; font-size: var(--fs-body); line-height: 1.5; }
 .pws li i, .sgs li i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; }
@@ -1607,7 +1612,7 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .pvph.sg .sg-tap { inset: auto; left: -17px; top: -17px; width: 34px; height: 34px; z-index: 9; opacity: 0; }
 .pvph.sg .sg-tap i { display: block; width: 100%; height: 100%; border-radius: 50%; background: rgba(30, 34, 40, .38); box-shadow: 0 0 0 3px rgba(255, 255, 255, .85), 0 4px 10px rgba(0, 0, 0, .25); }
 /* 주문 태블릿(우버이츠·도어대시) */
-.sg-tab { left: 30px; right: 30px; top: 96px; height: 248px; border-radius: 16px; background: #1D1C1A; padding: 9px; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); opacity: 0; }
+.sg-tab { left: 30px; right: 30px; top: 70px; height: 300px; border-radius: 16px; background: #1D1C1A; padding: 9px; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); opacity: 0; }
 .sg-tb { height: 48px; border-radius: 9px 9px 0 0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; color: #fff; }
 .sg-tb b { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
 .sg-tb span { font-size: 11px; opacity: .9; }
@@ -1615,20 +1620,20 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .sg-tab.o2 .sg-tb { background: #FF3008; }
 .sg-tbb { height: calc(100% - 48px); border-radius: 0 0 9px 9px; background: #fff; color: #141311; padding: 14px 16px; display: grid; align-content: start; gap: 10px; }
 .sg-tbb p { font-size: 14px; font-weight: 700; }
+.sg-th { display: flex; gap: 8px; }
+.sg-th img { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
 .sg-tbb dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-size: 12.5px; }
 .sg-tbb dt { color: #6B655C; }
 .sg-tbb dd { text-align: right; font-weight: 700; }
 .sg-tbb .fee { color: #D93A1F; }
 .sg-tbb dd.fee { padding: 0 6px; border-radius: 4px; }
 .sg-tbb em { justify-self: end; margin-top: 6px; font-style: normal; font-size: 12px; font-weight: 700; color: #fff; background: #141311; border-radius: 8px; padding: 7px 16px; }
-/* 포장: 봉투·음식 상자·전단지(휴대폰 밖) */
+/* 포장: 실제 배달 봉투 사진 위로 전단지가 봉투 안에 들어감(휴대폰 밖). 봉투 앞면만 잘라 다시 얹어 전단지가 봉투 속으로 들어가 보이게 */
 .sg-pack { inset: 0; opacity: 0; }
 .sg-pack > * { position: absolute; }
-.sg-bag { left: 95px; bottom: 54px; width: 170px; height: 196px; border-radius: 3px 3px 6px 6px; background: linear-gradient(180deg, #C9A57A, #B8915F); box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .06); z-index: 3; }
-.sg-bag i { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: #D7B78C; clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%); }
-.sg-bag::after { content: ""; position: absolute; left: 50%; top: 70px; width: 54px; height: 54px; translate: -50% 0; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(20, 19, 17, .25); }
-.sg-box { left: 120px; top: 60px; width: 120px; height: 70px; border-radius: 6px; background: #2C2A27; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, .25); z-index: 2; }
-.sg-flyer { left: 112px; top: 30px; width: 136px; height: 150px; padding: 14px 12px; border-radius: 2px; background: #FCEED8; color: #141311; display: grid; align-content: start; gap: 6px; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); z-index: 2; }
+.sg-bagimg, .sg-front { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sg-front { clip-path: inset(100px 64px 54px 64px); z-index: 3; }
+.sg-flyer { left: 116px; top: 30px; width: 128px; height: 150px; padding: 14px 12px; border-radius: 2px; background: #FCEED8; color: #141311; display: grid; align-content: start; gap: 6px; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); z-index: 2; }
 .sg-flyer span { font-size: 11px; line-height: 1.4; }
 .sg-flyer b { font-family: var(--f-display); font-weight: var(--w-display); font-size: 30px; line-height: 1.05; letter-spacing: -.03em; }
 .sg-flyer .xlg { margin-top: 10px; display: block; width: 74px; color: #141311; }
@@ -1647,6 +1652,7 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .pvph.sg .sg-menu { list-style: none; margin: 10px; display: grid; gap: 8px; }
 .pvph.sg .sg-menu li { display: grid; grid-template-columns: 38px 1fr 22px; gap: 9px; align-items: center; padding: 8px; background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px #E6E3DC; font-size: 10.5px; color: #141311; }
 .pvph.sg .sg-menu li i { height: 38px; border-radius: 7px; background: linear-gradient(135deg, #E7DFD1, #CFC3AE); }
+.pvph.sg .sg-menu li img { width: 38px; height: 38px; border-radius: 7px; object-fit: cover; display: block; }
 .pvph.sg .sg-menu li b { height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #141311; }
 .pvph.sg .sg-bar { inset: auto 8px 12px; display: grid; gap: 6px; }
 .pvph.sg .sg-off { justify-self: center; font-size: 9.5px; font-weight: 700; color: #141311; background: #FCEED8; border-radius: 10px; padding: 4px 10px; }
@@ -1670,11 +1676,13 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .sg-stage.food .o2 { animation-name: fO2; }
 .sg-stage.food .sg-tbb dd.fee { animation-name: fFee; }
 .sg-stage.food .sg-pack { animation-name: fPack; }
-.sg-stage.food .sg-box { animation-name: fBox; }
 .sg-stage.food .sg-flyer { animation-name: fFly; }
 .sg-stage.food .pvph.sg { animation-name: fPh; }
 .sg-stage.food .h1 { animation-name: fHome; }
 .sg-stage.food .s3 { animation-name: fShop; }
+.sg-stage.food .sg-sp { animation-name: fSp; }
+.sg-stage.food .lga ellipse { animation-name: fRing; }
+.sg-stage.food .lga > :is(path, circle) { animation-name: fWord; }
 .sg-stage.food .s3 .sg-done { animation-name: fDone; }
 .sg-stage.food .s3 .sg-btn { animation-name: fBtn; }
 .sg-stage.food .s4 { animation-name: fLock; }
@@ -1684,11 +1692,14 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 @keyframes fO2 { 0%, 10.5% { opacity: 0; transform: translateY(16px); } 12.5%, 20.5% { opacity: 1; transform: none; } 22%, 100% { opacity: 0; transform: translateY(-10px); } }
 @keyframes fFee { 0%, 4%, 10.5%, 15%, 21%, 100% { background: transparent; } 5.5%, 9.5%, 16.5%, 20% { background: rgba(217, 58, 31, .14); } }
 @keyframes fPack { 0%, 22% { opacity: 0; } 23.5%, 42.5% { opacity: 1; } 44%, 100% { opacity: 0; } }
-@keyframes fBox { 0%, 24% { transform: translateY(-160px); } 29%, 100% { transform: translateY(118px); } }
-@keyframes fFly { 0%, 30% { transform: translateY(-220px) rotate(-8deg); } 34%, 37% { transform: translateY(0) rotate(-4deg); } 41%, 100% { transform: translateY(96px) rotate(-2deg); } }
+/* 전단지: 먼저 봉투 앞에 크게(읽을 시간) → 봉투 입구 위로 → 봉투 속으로 */
+@keyframes fFly { 0%, 22% { transform: translateY(-260px) rotate(-8deg) scale(1.15); z-index: 4; } 26%, 32% { transform: translateY(70px) rotate(-3deg) scale(1.15); z-index: 4; } 35.5% { transform: translateY(-40px) rotate(-2deg) scale(.92); z-index: 4; } 36% { z-index: 1; } 41%, 100% { transform: translateY(105px) rotate(-1deg) scale(.92); z-index: 1; } }
 @keyframes fPh { 0%, 43.5% { opacity: 0; transform: translateY(20px); } 45%, 99% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes fHome { 0%, 50.5% { opacity: 1; } 52%, 100% { opacity: 0; } }
-@keyframes fShop { 0%, 51% { opacity: 0; } 52.5%, 71% { opacity: 1; } 73%, 100% { opacity: 0; } }
+@keyframes fSp { 0%, 50.5% { opacity: 0; } 51.5%, 55.5% { opacity: 1; } 57%, 100% { opacity: 0; } }
+@keyframes fRing { 0%, 51.5% { stroke-dashoffset: 1; } 54.5%, 100% { stroke-dashoffset: 0; } }
+@keyframes fWord { 0%, 53% { opacity: 0; transform: translateY(30%); } 55.5%, 100% { opacity: 1; transform: none; } }
+@keyframes fShop { 0%, 55.5% { opacity: 0; } 57%, 71% { opacity: 1; } 73%, 100% { opacity: 0; } }
 @keyframes fDone { 0%, 63% { opacity: 0; } 64.5%, 100% { opacity: 1; } }
 @keyframes fBtn { 0%, 61% { transform: none; } 61.8% { transform: scale(.94); } 63%, 100% { transform: none; } }
 @keyframes fLock { 0%, 71.5% { opacity: 0; } 73.5%, 99% { opacity: 1; } 100% { opacity: 0; } }
@@ -1702,6 +1713,9 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .sg-stage.health .s3 { animation-name: hL2; }
 .sg-stage.health .s3 .sg-push { animation-name: hP2; }
 .sg-stage.health .s4 { animation-name: hShop; }
+.sg-stage.health .sg-sp { animation-name: hSp; }
+.sg-stage.health .lga ellipse { animation-name: hRing; }
+.sg-stage.health .lga > :is(path, circle) { animation-name: hWord; }
 .sg-stage.health .s4 .sg-done { animation-name: hDone; }
 .sg-stage.health .s4 .sg-btn { animation-name: hBtn; }
 .sg-stage.health .sg-tap { animation-name: hTap; }
@@ -1710,7 +1724,10 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 @keyframes hP1 { 0%, 24% { transform: translateY(-260%); opacity: 0; } 28%, 100% { transform: none; opacity: 1; } }
 @keyframes hL2 { 0%, 43% { opacity: 0; } 46%, 69% { opacity: 1; } 72%, 100% { opacity: 0; } }
 @keyframes hP2 { 0%, 49% { transform: translateY(-260%); opacity: 0; } 53%, 100% { transform: none; opacity: 1; } }
-@keyframes hShop { 0%, 69% { opacity: 0; } 72%, 98% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hShop { 0%, 72.5% { opacity: 0; } 74%, 98% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hSp { 0%, 68.5% { opacity: 0; } 69.5%, 73.5% { opacity: 1; } 75%, 100% { opacity: 0; } }
+@keyframes hRing { 0%, 69.5% { stroke-dashoffset: 1; } 72%, 100% { stroke-dashoffset: 0; } }
+@keyframes hWord { 0%, 70.5% { opacity: 0; transform: translateY(30%); } 73%, 100% { opacity: 1; transform: none; } }
 @keyframes hDone { 0%, 85% { opacity: 0; } 87%, 100% { opacity: 1; } }
 @keyframes hBtn { 0%, 82.5% { transform: none; } 83.2% { transform: scale(.94); } 84.5%, 100% { transform: none; } }
 @keyframes hTap { 0%, 6% { transform: translate(200px, 440px); opacity: 0; } 7% { opacity: 1; } 10% { transform: translate(76px, 162px) scale(1); } 10.6% { transform: translate(76px, 162px) scale(.8); } 11.5% { transform: translate(76px, 162px) scale(1); opacity: 1; } 13%, 58% { transform: translate(200px, 300px); opacity: 0; } 60% { opacity: 1; } 64% { transform: translate(110px, 162px) scale(1); } 64.8% { transform: translate(110px, 162px) scale(.8); } 66% { transform: translate(110px, 162px) scale(1); opacity: 1; } 69%, 78% { transform: translate(200px, 440px); opacity: 0; } 79% { opacity: 1; } 82.5% { transform: translate(150px, 388px) scale(1); } 83.2% { transform: translate(150px, 388px) scale(.8); } 84.5% { transform: translate(150px, 388px) scale(1); opacity: 1; } 87%, 100% { transform: translate(200px, 440px); opacity: 0; } }
@@ -1733,6 +1750,18 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .sg-txt .sg-head { margin-top: clamp(28px, 2.6vw, 48px); font-family: var(--f-text-md); font-weight: var(--w-text-md); font-size: var(--fs-body); color: var(--cream); letter-spacing: .01em; }
 .sg-txt .sg-head::before { content: ""; display: inline-block; width: 22px; height: 1.5px; margin-right: 12px; vertical-align: middle; background: currentColor; }
 
+/* 앱이 열릴 때 로고: 원 두 개가 그려지고 글자가 올라옴 */
+.lga ellipse { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.lga > :is(path, circle) { transform-box: fill-box; opacity: 0; }
+.pvph .xspl .lga ellipse { animation: pwRing 21s var(--ease) infinite; }
+.pvph .xspl .lga ellipse + ellipse { animation-delay: .15s; }
+.pvph .xspl .lga > :is(path, circle) { animation: pwWord 21s var(--ease) infinite; }
+@keyframes pwRing { 0%, 66.8% { stroke-dashoffset: 1; } 71%, 100% { stroke-dashoffset: 0; } }
+@keyframes pwWord { 0%, 69.5% { opacity: 0; transform: translateY(30%); } 72.5%, 100% { opacity: 1; transform: none; } }
+.pvph.sg .sg-sp { background: #EFE8DC; display: grid; place-items: center; opacity: 0; }
+.pvph.sg .sg-sp .xspl { display: block; width: 124px; color: #141311; }
+.pvph.sg .sg-sp svg { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .lga ellipse { stroke-dashoffset: 0; } .lga > :is(path, circle) { opacity: 1; } }
 /* 쿡탑에서 옮길 때 빠졌던 두 줄(로고 화면이 전체를 덮지 못하고 아래에 걸렸음) */
 .pvph .xpsh { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 8px; }
 .pvph .xpsh > span:not(.xlg) { width: 56px; height: 10px; border-radius: 5px; background: #E3E5DF; }
@@ -1740,21 +1769,26 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 /* 다시 만드는 이유: 밝은 칸에서도 베기 선·형광펜이 보이게 */
 .rebuild .gone::after { background: linear-gradient(90deg, transparent, var(--on-paper) 20%, #3a352d 65%, transparent); box-shadow: none; }
 .rebuild .mark { color: var(--on-paper); }
-.fx .rebuild .mark { background-image: linear-gradient(var(--on-paper), var(--on-paper)); }
-.fx .rebuild .mark.on { color: var(--paper); }
+.fx .rebuild .mark { background-image: linear-gradient(#D9C9AC, #D9C9AC); } /* 밝은 칸: 글씨를 덮지 않는 연한 형광펜(검은 띠가 글씨를 지워 보였음) */
+.fx .rebuild .mark.on { color: var(--on-paper); }
 
 @media (min-width: 1100px) {
-  .pwdemo { grid-template-columns: 286px; }
   .sg-panel { grid-template-columns: 432px minmax(0, 1fr); }
-  .pwdemo .pvph { zoom: 1.35; }
   .sg-stage { zoom: 1.2; }
   .sg-panel { max-width: 1180px; }
+}
+@media (min-width: 1280px) {
+  .pwdemo .pvph { zoom: 1.2; }
+}
+@media (max-width: 1100px) {
+  .app-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   .rb-grid, .app-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .pwdemo { grid-template-columns: 212px; justify-content: center; }
+  .app-phones { gap: 14px; }
+  .pwdemo .pvph { zoom: .715; }
   .sg-panel { grid-template-columns: 152px minmax(0, 1fr); gap: 16px; align-items: start; }
   .sg-stage { zoom: .86; }
   .pws li, .sgs li { grid-template-columns: 8px 1fr; gap: 10px; padding: 8px 8px; font-size: 15px; }

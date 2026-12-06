@@ -873,7 +873,8 @@ export function initAccents() {
   const play = (el: HTMLElement, prop: string, dur: number, step?: (v: number) => void) => {
     if (el.dataset.played) return;
     el.dataset.played = '1';
-    tweens.set(el, { t0: performance.now(), dur, prop, step });
+    // data-delay(ms): 한 칸 안에서 차례로 재생(2026-12-06 다시 만드는 이유 — 읽고 나서 하나씩 베기)
+    tweens.set(el, { t0: performance.now() + (Number(el.dataset.delay) || 0), dur, prop, step });
     if (!tw) tw = requestAnimationFrame(tick);
   };
   // 단계 칸의 위치·목록 크기는 스크롤로 바뀌지 않으므로 한 번만 재 둠(창 크기가 바뀌면 다시) — 매 프레임 읽고 쓰기를 섞어 배치를 거듭 계산하던 것을 없앰
@@ -1034,8 +1035,18 @@ export function initDemos() {
     };
     tabs.forEach((t, i) => t.addEventListener('click', () => select(i, false)));
     rovingKeys(tabs, (i) => select(i, true));
-    if (/Android/.test(navigator.userAgent) && tabs[1]?.id === 'app-tab-and') select(1, false);
-    if (!('IntersectionObserver' in window)) { box.classList.add('on'); return; }
-    new IntersectionObserver(([e]) => box.classList.toggle('on', e.isIntersecting), { threshold: 0.25 }).observe(box);
+    // 업종 예시: 한 업종의 무대가 한 바퀴 끝나면 다음 업종으로(서로 번갈아). 화면 밖·탭 숨김이면 멈춤
+    let timer = 0;
+    const cur = () => panels.findIndex((p) => !p!.hidden);
+    const arm = () => {
+      clearTimeout(timer);
+      const ms = Number(panels[cur()]?.dataset.cycle);
+      if (!ms || tabs.length < 2 || !motion.allowed || !box.classList.contains('on')) return;
+      timer = window.setTimeout(() => { select((cur() + 1) % tabs.length, false); arm(); }, ms);
+    };
+    tabs.forEach((t) => t.addEventListener('click', arm));
+    document.addEventListener('visibilitychange', () => (document.hidden ? clearTimeout(timer) : arm()));
+    if (!('IntersectionObserver' in window)) { box.classList.add('on'); arm(); return; }
+    new IntersectionObserver(([e]) => { box.classList.toggle('on', e.isIntersecting); if (e.isIntersecting) arm(); else clearTimeout(timer); }, { threshold: 0.25 }).observe(box);
   });
 }

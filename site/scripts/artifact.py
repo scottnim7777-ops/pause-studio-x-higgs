@@ -32,7 +32,8 @@ def main():
     head = re.search(r'<head>(.*?)</head>', html, re.S).group(1)
     body = re.search(r'<body>(.*?)</body>', html, re.S).group(1)
     css = re.search(r'<link rel="stylesheet"[^>]*href="/(assets/[^"]+\.css)"', head).group(1)
-    js = re.search(r'<script type="module"[^>]*src="/(assets/[^"]+\.js)"', head).group(1)
+    # 모듈 스크립트가 여럿(폴리필·방문 기록·본체)이므로 모두 순서대로 — 첫 개만 잡으면 본체(main)가 빠져 움직임이 전부 꺼짐(2026-12-06)
+    js_all = re.findall(r'<script type="module"[^>]*src="/(assets/[^"]+\.js)"', head)
     preloads = re.findall(r'<link rel="preload"[^>]*>', head)
     inline = re.search(r'<script>\s*/\*.*?</script>', head, re.S).group(0)
     inline = inline.replace("document.documentElement.classList.add('js');",
@@ -51,12 +52,12 @@ def main():
 
     page = '\n'.join(['<title>PAUSE Studio</title>', inline, *[rel(p) for p in preloads],
                       f'<link rel="stylesheet" crossorigin href="{css}">',
-                      f'<script type="module" crossorigin src="{js}"></script>', rel(body).strip()]) + '\n'
+                      *[f'<script type="module" crossorigin src="{j}"></script>' for j in js_all], rel(body).strip()]) + '\n'
     (OUT / 'index.html').write_text(page, encoding='utf-8')
     cssf = OUT / css
     cssf.write_text(cssf.read_text(encoding='utf-8').replace('url(/fonts/', 'url(../fonts/'), encoding='utf-8')
 
-    left = sorted(set(re.findall(r'(?<=["\'\s,(])/(?!/)[a-z][\w./-]*', page + cssf.read_text(encoding='utf-8') + (OUT / js).read_text(encoding='utf-8'))))
+    left = sorted(set(re.findall(r'(?<=["\'\s,(])/(?!/)[a-z][\w./-]*', page + cssf.read_text(encoding='utf-8') + ''.join((OUT / j).read_text(encoding='utf-8') for j in js_all))))
     print('남은 절대 경로(/api/contact 만 있어야 함):', left)
 
     files = {p.relative_to(OUT).as_posix(): {'from': p.relative_to(OUT).as_posix(), 'contentType': TYPES[p.suffix]}

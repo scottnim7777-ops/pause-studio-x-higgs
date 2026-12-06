@@ -89,7 +89,8 @@ em { font-style: normal; }
 .h3 { font-family: var(--f-display); font-weight: var(--w-display); font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -.02em; }
 /* 제목 글꼴 낱말 사이(2026-10-09 9차 '글자 비율·줄'): PS Display의 띄어쓰기는 0.144em인데 글자 사이를 좁히면(−0.035em) 0.1em 남짓만 남아
    '매달나가는웹사이트관리비'처럼 낱말이 붙어 보임 → 제목 글꼴을 쓰는 곳에 0.09em을 더함(영문 큰 장 제목은 그대로) */
-:lang(ko) :is(.h2, .h3, .mnav-links a, .hero-title, .hero-svc .nm, .wk-next strong, .why-title, .ch-ko, .cmp-title, .plan-name, .free-band b, .fee-lists h3, .fs-tab b, .fm-copy h3, .addons > summary, .vsteps h4, .ct-title, .ct-card .big, .cs-title, .cs-detail h4, .cs-state h3) { word-spacing: .09em; }
+:lang(ko) :is(.h2, .h3, .mnav-links a, .hero-title, .hero-svc .nm, .wk-next strong, .why-title, .ch-ko, .cmp-title, .plan-name, .free-band b, .fee-lists h3, .fs-tab b, .fm-copy h3, .addons > summary, .vsteps h4, .ct-title, .ct-card .big, .cs-title, .cs-detail h4, .cs-state h3, .rb-a, .rb-first, .app-pts h3, .sg-head, .sg-end) { word-spacing: .2em; } /* 2026-12-06 사용자: 띄어쓰기가 붙어 보임 → .09em → .2em */
+:lang(ko) .hero-svc { display: none; } /* 2026-12-06 사용자: 첫 화면 글이 많음 */
 .lead { font-size: var(--fs-lead); line-height: 1.7; letter-spacing: -.01em; max-width: 34em; }
 .sec-dark .lead, .sec-black .lead { color: var(--cream-2); }
 .sec-paper .lead { color: var(--on-paper-2); }
@@ -1571,7 +1572,7 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .app-pts p { margin-top: 6px; color: var(--sub); }
 .app-demo { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: stretch; gap: clamp(20px, 1.8vw, 32px); min-width: 0; }
 .app-demo .dm-tabs, .sg-demo .dm-tabs { justify-self: start; }
-.pwdemo { display: grid; grid-template-columns: 212px minmax(0, 1fr); gap: clamp(24px, 2.4vw, 44px); align-items: center; }
+.pwdemo { display: grid; grid-template-columns: 212px; justify-content: start; }
 .pws, .sgs { list-style: none; display: grid; gap: 4px; }
 .pws li, .sgs li { display: grid; grid-template-columns: 12px 1fr; gap: 14px; align-items: center; padding: 11px 14px; border-radius: 2px; opacity: .45; font-size: var(--fs-body); line-height: 1.5; }
 .pws li i, .sgs li i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; }
@@ -1685,7 +1686,8 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 @keyframes sgSh4 { 0%, 71% { opacity: .45; background: transparent; } 73%, 98% { opacity: 1; background: var(--hl); } 100% { opacity: .45; background: transparent; } }
 
 @media (min-width: 1100px) {
-  .pwdemo, .sg-panel { grid-template-columns: 286px minmax(0, 1fr); }
+  .pwdemo { grid-template-columns: 286px; }
+  .sg-panel { grid-template-columns: 286px minmax(0, 1fr); }
   .pwdemo .pvph, .sg-panel .pvph { zoom: 1.35; }
   .sg-panel { max-width: 1180px; }
 }
@@ -1693,8 +1695,9 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
   .rb-grid, .app-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .pwdemo, .sg-panel { grid-template-columns: 152px minmax(0, 1fr); gap: 16px; align-items: start; }
-  .pwdemo .pvph, .sg-panel .pvph { zoom: .715; }
+  .pwdemo { grid-template-columns: 212px; justify-content: center; }
+  .sg-panel { grid-template-columns: 152px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .sg-panel .pvph { zoom: .715; }
   .pws li, .sgs li { grid-template-columns: 8px 1fr; gap: 10px; padding: 8px 8px; font-size: 15px; }
   .sg-panel .sg-txt { grid-column: 1 / -1; }
   .sg-panel { grid-template-columns: minmax(0, 1fr); justify-items: center; }

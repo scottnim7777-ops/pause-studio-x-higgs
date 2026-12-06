@@ -154,7 +154,7 @@ function hero() {
   <div class="hero-in">
     <p class="hero-eb"><span class="rule"></span>${esc(h.eyebrow)}</p>
     <h1 class="hero-title" id="hero-title"><span class="sr">${esc(h.titleLines.join(' '))}</span><span class="tt" aria-hidden="true" data-type-title><span class="l1">${esc(h.titleLinesMobile[0])}</span><span class="l2">${esc(h.titleLinesMobile[1])} </span>${h.titleLinesMobile[2] ? `<span class="l3">${esc(h.titleLinesMobile[2])}</span>` : '' /* 영어처럼 두 줄이면 셋째 줄을 비워 두지 않음(커서가 빈 줄에 서지 않게) */}</span></h1>
-    <p class="hero-sub">${esc(h.sub[0])}<br> ${esc(h.sub[1])}</p>
+    <p class="hero-sub">${esc(h.sub[0])}${h.sub[1] ? `<br> ${esc(h.sub[1])}` : ''}</p>
     <div class="ctas">${consultBtn(C.cta.consult)}${kakaoBtn()}</div>
     <ul class="hero-svc" aria-label="${esc(C.ui.servicesAria)}">${svc}</ul>
   </div>
@@ -746,11 +746,8 @@ function installPhone(kind: 'ios' | 'and') {
 
 function appSec() {
   const a = C.app;
-  const steps = (kind: 'ios' | 'and') => {
-    const s = kind === 'ios' ? a.iosSteps : a.andSteps;
-    return `<ol class="pws ${kind}">${s.map((x, i) => `<li class="k${i + 1}"><i></i><span>${esc(x)}</span></li>`).join('')}<li class="kd"><i></i><span>${esc(a.done)}</span></li><li class="kn"><i></i><span>${esc(a.notify)}</span></li></ol>`;
-  };
-  const panel = (kind: 'ios' | 'and', on: boolean) => `<div class="pwdemo" id="app-${kind}" role="tabpanel" aria-labelledby="app-tab-${kind}" data-demo-panel${on ? '' : ' hidden'}>${installPhone(kind)}${steps(kind)}</div>`;
+  // 2026-12-06 사용자: 설치 단계 글·안내 문구 없이 휴대폰 움직임만으로 보여 줌
+  const panel = (kind: 'ios' | 'and', on: boolean) => `<div class="pwdemo" id="app-${kind}" role="tabpanel" aria-labelledby="app-tab-${kind}" data-demo-panel${on ? '' : ' hidden'}>${installPhone(kind)}</div>`;
   const tab = (kind: 'ios' | 'and', on: boolean) => `<button class="dm-tab" type="button" role="tab" id="app-tab-${kind}" aria-controls="app-${kind}" aria-selected="${on}"${on ? '' : ' tabindex="-1"'} data-demo-tab>${esc(a.os[kind])}</button>`;
   const pts = a.points.map((x, i) => `<li class="rv" style="--d:${i * 0.1}s"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join('');
   return `<section class="sec sec-paper appsec" id="app" aria-labelledby="app-title">
@@ -760,7 +757,6 @@ function appSec() {
     <div class="app-demo rv" data-demo>
       <div class="dm-tabs" role="tablist" aria-label="${esc(a.os.ios)} · ${esc(a.os.and)}">${tab('ios', true)}${tab('and', false)}</div>
       ${panel('ios', true)}${panel('and', false)}
-      <p class="app-note">${esc(a.note)}</p>
     </div>
   </div>
 </section>`;

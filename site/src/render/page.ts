@@ -1,7 +1,7 @@
 /**
  * 문구(src/content/ko.ts) → 페이지 본문 HTML
  * 검색엔진·JS 꺼진 환경에서도 내용이 그대로 보이도록 빌드 시점에 HTML로 만든다(scripts/render.ts).
- * 순서(2026-10-08 개편): 히어로 → 포트폴리오 → WHY → 추천 대상
+ * 순서(2026-10-08 개편, 2026-12-06 한국어에 새 칸): 히어로 → 다시 만드는 이유 → 포트폴리오 → 앱 설치 → 업종별 전략 → WHY → 추천 대상
  *   → CHAPTER 01 웹사이트(비교 · 요금 · 관리비 $0 · 과정) → CHAPTER 02 AI 광고영상(샘플 · 요금·규격·추가 작업·과정)
  *   → 자주 묻는 질문(탭) → 마무리 선언 → 문의
  */
@@ -690,12 +690,127 @@ function uiText() {
   }).replace(/</g, '\\u003c')}</script>`;
 }
 
+/* ───────── [새 2026-12-06] 다시 만드는 이유 · 앱 설치 · 업종별 전략 (docs/SITE_COPY_DRAFT_2026-12.md) ───────── */
+/** 휴대폰 그림 안에 쓰는 작은 회사 로고(색은 currentColor). id가 겹치지 않게 이름을 바꿈 */
+function miniLogo(id: string) {
+  return fs.readFileSync(path.join(PUB, 'brand/logo-cream.svg'), 'utf8')
+    .replace(/<title>.*?<\/title>/, '').replace(/ role="img"[^>]*?aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"')
+    .replace(/ps-ring-cut/g, `${id}-cut`).replace(/#FCEED8/g, 'currentColor');
+}
+const ICON = '/brand/app-icon-192.png'; // 휴대폰 그림 속 가게 앱 아이콘(미리보기 게시가 brand/ 경로를 옮겨 줌)
+
+function rebuildSec() {
+  const r = C.rebuild;
+  const talk = r.talk.map((x, i) => `<li class="rv" style="--d:${i * 0.12}s"><p class="rb-q">“${esc(x.q)}”</p><p class="rb-a">“${esc(x.a)}”</p></li>`).join('');
+  return `<section class="sec sec-paper rebuild" id="rebuild" aria-labelledby="rebuild-title">
+  <div class="wrap rb-grid">
+    <header class="sec-head"><p class="eyebrow rv">${esc(r.eyebrow)}</p><h2 class="h2 rv" id="rebuild-title">${lines(r.title)}</h2></header>
+    <div class="rb-body">
+      <p class="rb-ask rv">${esc(r.ask)}</p>
+      <ul class="rb-talk">${talk}</ul>
+      <p class="rb-first rv">${esc(r.first)}</p>
+    </div>
+  </div>
+</section>`;
+}
+
+/** 쿡탑 설치 안내 휴대폰(cooktop drafts/v11/pwa.js phone())을 PAUSE 로고로 옮김. 움직임은 전부 CSS(.pvph) */
+function installPhone(kind: 'ios' | 'and') {
+  const p = C.app.ph;
+  const sbar = '<div class="xsb"><span>9:41</span><span class="xsbr"><i></i><i></i><i></i></span></div>';
+  const body = `<div class="xps"><div class="xpsh"><span class="xlg">${miniLogo(`pl-${kind}-a`)}</span><span></span></div><div class="xpsb"><b></b><i></i><i></i></div><div class="xpsg"><i></i><i></i><i></i><i></i></div></div>`;
+  const site = sbar + body;
+  const late = `<div class="xhm"><div class="xhg">${'<i></i>'.repeat(10)}<span class="xna"><img src="${ICON}" alt=""><em>${esc(p.name)}</em><u class="xgl"></u></span>${'<i></i>'.repeat(5)}</div><div class="xhd"><i></i><i></i><i></i><i></i></div></div>`
+    + `<div class="xsp"><span class="xspl">${miniLogo(`pl-${kind}-s`)}</span></div>`
+    + `<div class="xap">${site}<div class="xnc"><img src="${ICON}" alt=""><div><b>${esc(p.aT)}</b><span>${esc(p.aS)}</span></div><em>${esc(p.aB)}</em></div></div>`
+    + `<div class="xbn"><img src="${ICON}" alt=""><div><b>${esc(p.name)}</b><span>${esc(p.nb)}</span></div><em>${esc(p.now)}</em></div>`
+    + '<div class="xpf" aria-hidden="true"><i></i></div>';
+  if (kind === 'ios') {
+    const ic = ['<svg viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="9" height="11" rx="2"/><path d="M4.5 13V4.5a2 2 0 0 1 2-2h6"/></svg>', '<svg viewBox="0 0 20 20"><path d="M6 3h8v14l-4-3-4 3z"/></svg>', '<svg viewBox="0 0 20 20"><circle cx="6" cy="11" r="3"/><circle cx="14" cy="11" r="3"/><path d="M9 11h2"/></svg>', '<svg viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg>'];
+    const ic2 = ['<svg viewBox="0 0 20 20"><path d="M10 3l2.1 4.4 4.8.6-3.5 3.3.9 4.7L10 13.8 5.7 16l.9-4.7L3.1 8l4.8-.6z"/></svg>', '<svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3.5"/><path d="M10 6.5v7M6.5 10h7"/></svg>', '<svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5"/><path d="M13 13l4 4"/></svg>', '<svg viewBox="0 0 20 20"><path d="M6 7V3h8v4M6 14H4V8h12v6h-2M6 12h8v5H6z"/></svg>'];
+    return `<div class="pvph ios" aria-hidden="true"><div class="xscr">${site}`
+      + `<div class="xi26"><span class="xgb"><svg viewBox="0 0 20 20"><path d="M12 4 6 10l6 6"/></svg></span><span class="xgp">${esc(p.url)}</span><span class="xgb xgd"><svg viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/></svg></span></div>`
+      + `<div class="ximn"><ul>${p.im.map((s, i) => `<li${i === 0 ? ' class="xhb"' : ''}><span>${esc(s)}</span>${i === 0 ? '<svg viewBox="0 0 20 20"><path d="M6.5 8H5v9h10V8h-1.5"/><path d="M10 12V2.5M6.8 5.5 10 2.4l3.2 3.1"/></svg>' : '<i></i>'}</li>`).join('')}</ul></div>`
+      + `<div class="xsht"><div class="xshh"><img src="${ICON}" alt=""><div><b>${esc(p.name)}</b><span>${esc(p.url)}</span><em>${esc(p.opt)} ›</em></div></div>`
+      + '<div class="xppl"><i></i><i></i><i></i><i></i></div><div class="xapps"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>'
+      + `<div class="xl1">${p.sa.map((s, i) => `<span${i === 3 ? ' class="xhm2"' : ''}><i>${ic[i]}</i><em>${esc(s)}</em></span>`).join('')}</div>`
+      + `<ul class="xl2">${p.sl.map((s, i) => `<li${i === 1 ? ' class="xha"' : ''}><span>${esc(s)}</span>${ic2[i]}</li>`).join('')}</ul></div>`
+      + `<div class="xdlg"><div class="xdlh"><span>${esc(p.cancel)}</span><b>${esc(p.shT)}</b><span class="xad">${esc(p.add)}</span></div><div class="xdlb"><img src="${ICON}" alt=""><div><b>${esc(p.name)}</b><span>${esc(p.url)}</span></div></div><div class="xdlw"><span>${esc(p.wa)}</span><i></i></div></div>`
+      + `${late}</div></div>`;
+  }
+  return `<div class="pvph and" aria-hidden="true"><div class="xscr">${sbar}<div class="xctb"><div class="xadr">${esc(p.url)}</div><svg class="xdots" viewBox="0 0 20 20"><circle cx="10" cy="4" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg></div>${body}`
+    + `<div class="xamn"><ul>${p.am.map((s, i) => `<li${i === 3 ? ' class="xha"' : ''}>${esc(s)}</li>`).join('')}</ul></div>`
+    + `<div class="xadl"><b>${esc(p.aiT)}</b><div class="xdlb"><img src="${ICON}" alt=""><div><b>${esc(p.name)}</b><span>${esc(p.url)}</span></div></div><div class="xadb"><span>${esc(p.cancel)}</span><span class="xad">${esc(p.inst)}</span></div></div>`
+    + `${late}</div></div>`;
+}
+
+function appSec() {
+  const a = C.app;
+  const steps = (kind: 'ios' | 'and') => {
+    const s = kind === 'ios' ? a.iosSteps : a.andSteps;
+    return `<ol class="pws ${kind}">${s.map((x, i) => `<li class="k${i + 1}"><i></i><span>${esc(x)}</span></li>`).join('')}<li class="kd"><i></i><span>${esc(a.done)}</span></li><li class="kn"><i></i><span>${esc(a.notify)}</span></li></ol>`;
+  };
+  const panel = (kind: 'ios' | 'and', on: boolean) => `<div class="pwdemo" id="app-${kind}" role="tabpanel" aria-labelledby="app-tab-${kind}" data-demo-panel${on ? '' : ' hidden'}>${installPhone(kind)}${steps(kind)}</div>`;
+  const tab = (kind: 'ios' | 'and', on: boolean) => `<button class="dm-tab" type="button" role="tab" id="app-tab-${kind}" aria-controls="app-${kind}" aria-selected="${on}"${on ? '' : ' tabindex="-1"'} data-demo-tab>${esc(a.os[kind])}</button>`;
+  const pts = a.points.map((x, i) => `<li class="rv" style="--d:${i * 0.1}s"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join('');
+  return `<section class="sec sec-paper appsec" id="app" aria-labelledby="app-title">
+  <div class="wrap app-grid">
+    <header class="sec-head"><p class="eyebrow rv">${esc(a.eyebrow)}</p><h2 class="h2 rv" id="app-title">${lines(a.title)}</h2><p class="lead rv" style="--d:.1s">${nl(a.lead)}</p>
+      <ul class="app-pts">${pts}</ul></header>
+    <div class="app-demo rv" data-demo>
+      <div class="dm-tabs" role="tablist" aria-label="${esc(a.os.ios)} · ${esc(a.os.and)}">${tab('ios', true)}${tab('and', false)}</div>
+      ${panel('ios', true)}${panel('and', false)}
+      <p class="app-note">${esc(a.note)}</p>
+    </div>
+  </div>
+</section>`;
+}
+
+/** 업종별 전략 휴대폰: 4장면(CSS 14초 반복). 음식점 = 배달앱 주문 → 10% 카드 → 우리 앱 주문 → 알림 / 건강식품 = 앱 아이콘 → 신제품 알림 → 재주문 알림 → 다시 주문 */
+function strategyPhone(c: KO.StrategyCase) {
+  const p = c.ph;
+  const sbar = '<div class="xsb"><span>9:41</span><span class="xsbr"><i></i><i></i><i></i></span></div>';
+  const lock = (title: string, sub: string, cls: string) => `<div class="sg-lock ${cls}"><b class="sg-time">9:41</b><div class="sg-push"><img src="${ICON}" alt=""><div><b>${esc(p.store)}</b><span>${esc(title)}</span><small>${esc(sub)}</small></div><em>${esc(C.app.ph.now)}</em></div></div>`;
+  const shop = (cls: string, applied: string) => `<div class="sg-shop ${cls}">${sbar}<div class="sg-sh"><span class="xlg">${miniLogo(`sg-${c.key}-${cls}`)}</span><b>${esc(p.store)}</b></div>`
+    + `<ul class="sg-menu">${p.menu.map((m) => `<li><i></i><span>${esc(m)}</span><b></b></li>`).join('')}</ul>`
+    + `<div class="sg-bar">${applied ? `<span class="sg-off">${esc(applied)}</span>` : ''}<span class="sg-btn">${esc(p.btn)}</span></div><div class="sg-done"><i></i><b>${esc(p.done)}</b></div></div>`;
+  const tap = '<div class="sg-tap"><i></i></div>';
+  if (c.key === 'food') {
+    return `<div class="pvph sg food" aria-hidden="true"><div class="xscr">`
+      + `<div class="sg-dlv">${sbar}<div class="sg-dh">${esc(p.app)}</div><div class="sg-ord"><span>${esc(p.order)}</span><b>${esc(p.item)}</b><em>${esc(p.accept)}</em></div><div class="sg-ph"><i></i><i></i></div></div>`
+      + `<div class="sg-card"><span>${esc(p.card)}</span><b>${esc(p.pct)}</b><i class="xlg">${miniLogo(`sg-food-card`)}</i></div>`
+      + shop('s3', p.applied) + lock(p.push, p.pushS, 's4') + tap + '</div></div>';
+  }
+  return `<div class="pvph sg health" aria-hidden="true"><div class="xscr">`
+    + lock(p.push1 ?? '', p.push1S ?? '', 's2') + lock(p.push, p.pushS, 's3') + shop('s4', '') + tap + '</div></div>';
+}
+
+function strategySec() {
+  const s = C.strategy;
+  const tabs = s.cases.map((c, i) => `<button class="dm-tab" type="button" role="tab" id="sg-tab-${c.key}" aria-controls="sg-${c.key}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''} data-demo-tab>${esc(c.label)}</button>`).join('');
+  const panels = s.cases.map((c, i) => `<div class="sg-panel" id="sg-${c.key}" role="tabpanel" aria-labelledby="sg-tab-${c.key}" data-demo-panel${i ? ' hidden' : ''}>
+      ${strategyPhone(c)}
+      <div class="sg-txt"><h3 class="sg-head">${esc(c.head)}</h3><ol class="sgs">${c.steps.map((x, k) => `<li class="k${k + 1}"><i></i><span>${esc(x)}</span></li>`).join('')}</ol><p class="sg-end">${esc(c.end)}</p><p class="sg-note">${esc(c.note)}</p></div>
+    </div>`).join('');
+  return `<section class="sec sec-dark strategy" id="strategy" aria-labelledby="strategy-title">
+  <div class="wrap">
+    <header class="sec-head"><p class="eyebrow rv">${esc(s.eyebrow)}</p><h2 class="h2 rv" id="strategy-title">${lines(s.title)}</h2></header>
+    <div class="sg-demo rv" data-demo>
+      <div class="dm-tabs" role="tablist" aria-label="${esc(s.eyebrow)}">${tabs}</div>
+      ${panels}
+    </div>
+    <p class="sg-more rv">${esc(s.more)}</p>
+  </div>
+</section>`;
+}
+
 export function renderBody(lang: Lang = 'ko') {
   C = contentOf(lang); LANG = lang;
   return glue([
     header(),
     '<main id="main">',
-    hero(), work(), why(), who(),
+    // 2026-12-06 새 칸은 한국어부터(영어는 원어민 문구 확정 뒤)
+    hero(), LANG === 'ko' ? rebuildSec() : '', work(), LANG === 'ko' ? appSec() : '', LANG === 'ko' ? strategySec() : '', why(), who(),
     chapter('website'), compare(), pricingSec(), fee(), processSec(),
     chapter('video'), film(), videoPricing(),
     faqSec(), manifesto(), contactSec(),

@@ -1015,3 +1015,27 @@ export function initDecode() {
       .observe(w, { attributes: true, attributeFilter: ['class'] });
   });
 }
+
+/** [새 2026-12-06] 앱 설치·업종별 전략 휴대폰: 화면에 들어오면 재생(.on), 탭으로 아이폰/안드로이드·업종을 바꿈.
+ *  패널을 다시 보이면 CSS 움직임이 처음부터 시작됨. 아이폰이 아닌 안드로이드 방문자는 안드로이드 탭부터 */
+export function initDemos() {
+  $$('[data-demo]').forEach((box) => {
+    const tabs = $$<HTMLButtonElement>('[data-demo-tab]', box);
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls') || ''));
+    if (panels.some((p) => !p)) return;
+    const select = (i: number, focus: boolean) => {
+      tabs.forEach((t, j) => {
+        const on = j === i;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j]!.hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => select(i, false)));
+    rovingKeys(tabs, (i) => select(i, true));
+    if (/Android/.test(navigator.userAgent) && tabs[1]?.id === 'app-tab-and') select(1, false);
+    if (!('IntersectionObserver' in window)) { box.classList.add('on'); return; }
+    new IntersectionObserver(([e]) => box.classList.toggle('on', e.isIntersecting), { threshold: 0.25 }).observe(box);
+  });
+}

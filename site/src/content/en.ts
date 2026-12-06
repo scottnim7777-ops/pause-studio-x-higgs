@@ -84,6 +84,65 @@ export const work = {
   next: { kicker: 'NEXT PROJECT', title: 'Your brand could be\nour next project.' },
 };
 
+/** [2026-12-06] Draft English for the new sections. Not shown on /en yet (Korean first, then native English review). */
+export const rebuild = {
+  eyebrow: 'WHY THEY CAME',
+  title: ['Most of our clients', 'already had a website', 'from another agency.'],
+  ask: 'So why did they rebuild?',
+  talk: [
+    { q: 'Can new bookings ping the kitchen?', a: "That can't be done." },
+    { q: 'Could you change one menu item?', a: 'Edits are extra.' },
+    { q: 'Can you add this feature too?', a: "That's an added fee." },
+  ],
+  first: "Building your first site? Build it right once, so you never build it twice.",
+};
+
+export const app = {
+  eyebrow: 'APP',
+  title: ['Your website becomes', "an app on your customers' phones."],
+  lead: 'No app store, no storage worries. A few taps and your business icon sits on their home screen.',
+  points: [
+    { t: 'Installed in seconds', d: 'No searching or downloading from an app store. Straight from your website.' },
+    { t: 'Bring them back with alerts', d: 'Send deals, events and new menu news straight to their phones.' },
+    { t: 'No app launch costs', d: 'A separate app costs a lot to build. We include this in every plan at no charge.' },
+  ],
+  os: { ios: 'iPhone', and: 'Android' },
+  iosSteps: ['Tap ··· at the bottom right', 'Share', 'More, then Add to Home Screen', 'Add at the top right'],
+  andSteps: ['Tap the ⋮ menu at the top right', 'Install app', 'Install'],
+  done: 'Your icon appears on the home screen',
+  notify: 'Deals and news arrive as alerts',
+  note: 'On iPhone, alerts work after adding to the home screen (iOS 16.4 or later).',
+  ph: {
+    name: 'PAUSE STUDIO', url: 'pause8studio.com', now: 'now', nb: "This week's deals are here",
+    im: ['Share', 'Add Bookmark', 'Add to Reading List', 'Find on Page'],
+    sa: ['Copy', 'Add Bookmark', 'Add to Reading List', 'More'],
+    sl: ['Add to Favorites', 'Add to Home Screen', 'Find on Page', 'Print'],
+    opt: 'Options', shT: 'Add to Home Screen', cancel: 'Cancel', add: 'Add', wa: 'Open as Web App',
+    am: ['New tab', 'New Incognito tab', 'History', 'Install app', 'Settings'], aiT: 'Install app', inst: 'Install',
+    aT: 'Get news alerts', aS: "We'll tell you about deals and events", aB: 'Turn on',
+  },
+};
+
+export const strategy = {
+  eyebrow: 'STRATEGY',
+  title: ["We don't just build.", 'We plan what works', 'for your kind of business.'],
+  cases: [
+    {
+      key: 'food', label: 'Restaurants', head: 'Delivery apps become your billboard.',
+      steps: ['An order comes in through a delivery app', 'Slip in a card: "Order on our app for 10% off"', 'Next time, they order on your app', 'Deals and events go out as alerts'],
+      end: 'Orders that paid commission become your own orders.', note: 'The discount and method are set to suit your business.',
+      ph: { app: 'Delivery', order: 'New order', item: 'Kimchi stew 2 · Spicy pork 1', accept: 'Accept', card: 'Order on our app for', pct: '10% off', store: 'Your shop', menu: ['Kimchi stew', 'Spicy pork', 'Rolled omelette'], applied: 'App discount 10%', btn: 'Order', done: 'Order placed', push: '2 for 1 this weekend', pushS: 'Applied when you order on the app' },
+    },
+    {
+      key: 'health', label: 'Health supplements', head: 'The shop that reaches out right before they run out.',
+      steps: ['For customers who installed your app', 'New products and deals as alerts', 'A reorder alert right before they run out', 'Tap the alert and reorder'],
+      end: 'One-time buyers become repeat buyers.', note: 'What to send and when is set to suit your business.',
+      ph: { app: 'Your shop', order: '', item: '', accept: '', card: '', pct: '', store: 'Your shop', menu: ['Omega-3, 90 caps'], applied: '', btn: 'Reorder', done: 'Ordered · arrives tomorrow', push: 'Running low on your Omega-3?', pushS: 'Tap to reorder', push1: 'New product is here', push1S: '15% off for app members' },
+    },
+  ],
+  more: 'Other industries too. We will suggest a plan that fits your business. Consultations are free.',
+};
+
 export const why = {
   eyebrow: 'PHILOSOPHY & VALUE',
   title: 'WHY PAUSE?',

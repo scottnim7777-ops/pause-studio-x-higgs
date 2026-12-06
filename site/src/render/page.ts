@@ -752,14 +752,16 @@ function installPhone(kind: 'ios' | 'and') {
 function appSec() {
   const a = C.app;
   // 2026-12-06 사용자: 설치 단계 글 없이 휴대폰 움직임만, 탭 대신 아이폰·안드로이드를 나란히(배치가 어색했음)
-  const fig = (kind: 'ios' | 'and') => `<figure class="pwdemo">${installPhone(kind)}<figcaption>${esc(a.os[kind])}</figcaption></figure>`;
+  // 2026-12-06 사용자: 두 대를 함께 두면 정신없음 → 탭으로 하나씩, 탭과 휴대폰을 한 세로줄 가운데에
+  const panel = (kind: 'ios' | 'and', on: boolean) => `<div class="pwdemo" id="app-${kind}" role="tabpanel" aria-labelledby="app-tab-${kind}" data-demo-panel${on ? '' : ' hidden'}>${installPhone(kind)}</div>`;
+  const tab = (kind: 'ios' | 'and', on: boolean) => `<button class="dm-tab" type="button" role="tab" id="app-tab-${kind}" aria-controls="app-${kind}" aria-selected="${on}"${on ? '' : ' tabindex="-1"'} data-demo-tab>${esc(a.os[kind])}</button>`;
   const pts = a.points.map((x, i) => `<li class="rv" style="--d:${i * 0.1}s"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join('');
   return `<section class="sec sec-paper appsec" id="app" aria-labelledby="app-title">
   <div class="wrap app-grid">
     <header class="sec-head"><p class="eyebrow rv">${esc(a.eyebrow)}</p><h2 class="h2 rv" id="app-title">${lines(a.title)}</h2><p class="lead rv" style="--d:.1s">${nl(a.lead)}</p>
       <ul class="app-pts">${pts}</ul></header>
     <div class="app-demo rv" data-demo>
-      <div class="app-phones">${fig('ios')}${fig('and')}</div>
+      <div class="app-stack"><div class="dm-tabs" role="tablist" aria-label="${esc(a.os.ios)} · ${esc(a.os.and)}">${tab('ios', true)}${tab('and', false)}</div>${panel('ios', true)}${panel('and', false)}</div>
     </div>
   </div>
 </section>`;

@@ -116,10 +116,10 @@ a{color:inherit}
 .skip{position:absolute;left:-999px;top:8px;background:var(--cream);color:var(--ink);padding:10px 14px;z-index:9}.skip:focus{left:8px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:20px;height:clamp(68px,6vw,104px);padding:0 var(--gutter)}
 header.top img{display:block;height:clamp(26px,2.2vw,38px);width:auto}
-.link{font-size:clamp(14.5px,.8vw,16px);text-decoration:underline;text-underline-offset:8px;text-decoration-color:var(--cream-line);transition:text-decoration-color .4s var(--ease)}
+.link{font-size:clamp(16px,.8vw,16px);text-decoration:underline;text-underline-offset:8px;text-decoration-color:var(--cream-line);transition:text-decoration-color .4s var(--ease)}
 .link:hover{text-decoration-color:var(--cream)}
 .hero{padding:clamp(56px,7vw,130px) 0 var(--sec-pad)}
-.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--f-display);font-size:clamp(13px,.78vw,15px);letter-spacing:.16em;text-transform:uppercase;color:var(--cream-2)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--f-display);font-size:clamp(15px,.78vw,15px);letter-spacing:.16em;text-transform:uppercase;color:var(--cream-2)}
 .eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
 h1,h2,h3{font-family:var(--f-display);font-weight:400;letter-spacing:-.012em;word-spacing:.12em;text-wrap:balance}
 h1{font-size:clamp(42px,5.6vw,108px);line-height:1.04;margin-top:clamp(22px,2.4vw,40px)}
@@ -139,8 +139,8 @@ h3{font-size:clamp(22px,1.6vw,30px);line-height:1.25}
 section{padding:var(--sec-pad) 0}
 .paper{background:var(--paper);color:var(--on-paper)}
 .paper .eyebrow{color:var(--on-paper-2)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(36px,3.6vw,64px);border-top:1px solid var(--paper-line)}
-.grid>div{padding:28px 28px 32px 0;border-bottom:1px solid var(--paper-line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin-top:clamp(36px,3.6vw,64px);border-top:1px solid var(--paper-line)}
+.grid>div{padding:28px 0 32px;border-bottom:1px solid var(--paper-line)}
 .grid p{margin-top:12px;color:var(--on-paper-2);text-wrap:pretty}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:clamp(36px,3.6vw,64px)}
 .plan{background:var(--ink-card);border:1px solid var(--cream-line);padding:clamp(24px,2vw,38px)}
@@ -151,7 +151,7 @@ section{padding:var(--sec-pad) 0}
 .plan .pr small{font-size:.42em;letter-spacing:.06em;margin-right:6px}
 .plan p{margin-top:14px;color:var(--cream-2);text-wrap:pretty;font-size:clamp(15.5px,.9vw,17.5px)}
 .plan.hl p{color:rgba(12,12,11,.78)}
-.note{margin-top:28px;color:var(--cream-3);font-size:clamp(14.5px,.8vw,16px);max-width:52em;text-wrap:pretty}
+.note{margin-top:28px;color:var(--cream-3);font-size:clamp(16px,.8vw,16px);max-width:52em;text-wrap:pretty}
 .faq{margin-top:clamp(32px,3vw,52px);border-top:1px solid var(--paper-line)}
 .faq details{border-bottom:1px solid var(--paper-line)}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-family:var(--f-display);font-size:clamp(20px,1.5vw,28px);line-height:1.3}
@@ -160,10 +160,10 @@ section{padding:var(--sec-pad) 0}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 26px;max-width:48em;color:var(--on-paper-2);text-wrap:pretty}
 .other{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px}
-footer{border-top:1px solid var(--cream-line);padding:44px 0 56px;color:var(--cream-3);font-size:clamp(14.5px,.8vw,16px)}
+footer{border-top:1px solid var(--cream-line);padding:44px 0 56px;color:var(--cream-3);font-size:clamp(16px,.8vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between}
 footer address{font-style:normal}
-@media (max-width:900px){.grid,.plans{grid-template-columns:1fr}.grid>div{padding-right:0}}
+@media (max-width:900px){.grid,.plans{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 `;
 

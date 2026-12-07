@@ -1700,11 +1700,13 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 @keyframes fO2 { 0%, 10.5% { opacity: 0; transform: translateY(16px); } 12.5%, 20.5% { opacity: 1; transform: none; } 22%, 100% { opacity: 0; transform: translateY(-10px); } }
 @keyframes fFee { 0%, 4%, 10.5%, 15%, 21%, 100% { background: transparent; } 5.5%, 9.5%, 16.5%, 20% { background: rgba(217, 58, 31, .14); } }
 @keyframes fPack { 0%, 22% { opacity: 0; } 23.5%, 42.5% { opacity: 1; } 44%, 100% { opacity: 0; } }
-/* 전단지: 위에서 팔랑이며 떨어져 봉투 입구에서 잠시 읽히고 → 봉투 앞면(bag-front.png) 뒤로 내려가 가려짐 */
+/* 전단지: 중력감 있게 떨어져(가속) 봉투 앞에서 확실히 읽히고(이때는 앞면 마스크보다 위라 손잡이에 가려지지 않음) → 봉투 손잡이 뒤로 내려가며 가려짐 */
 @keyframes fFly {
-  0%, 22% { transform: translateY(-230px) rotate(-8deg) scale(1.08); }
-  30%, 35% { transform: translateY(0) rotate(-2deg) scale(1); }
-  41%, 100% { transform: translateY(75px) rotate(1deg) scale(1); }
+  0%, 22% { transform: translateY(-240px) rotate(-10deg) scale(1.1); z-index: 4; animation-timing-function: cubic-bezier(.55, .06, .7, .2); }
+  29% { transform: translateY(2px) rotate(-1deg) scale(1.02); z-index: 4; animation-timing-function: var(--ease); }
+  35.9% { transform: translateY(0) rotate(-2deg) scale(1); z-index: 4; }
+  36% { z-index: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  41%, 100% { transform: translateY(75px) rotate(1deg) scale(1); z-index: 2; }
 }
 @keyframes fPh { 0%, 43.5% { opacity: 0; transform: translateY(20px); } 45%, 99% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes fHome { 0%, 50.5% { opacity: 1; } 52%, 100% { opacity: 0; } }

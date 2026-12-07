@@ -237,11 +237,12 @@ function who() {
 }
 
 /** 문단 안의 한 구절을 굵게 + 보이면 크림색 형광펜(2026-10-09 사용자: '관리비/유지보수 비용 제로' 강조). 구절이 없으면 빌드를 멈춤 */
-const inkPhrase = (html: string, em?: string, cls = 'mark') => {
+const inkPhrase = (html: string, em?: string, cls = 'mark', delay?: string) => {
   if (!em) return html;
   const k = esc(em);
   if (!html.includes(k)) throw new Error(`강조할 구절을 찾지 못함: ${em}`);
-  return html.replace(k, `<strong class="${cls}" data-mark>${k}</strong>`);
+  const style = delay ? ` style="--md:${delay}s"` : '';
+  return html.replace(k, `<strong class="${cls}" data-mark${style}>${k}</strong>`);
 };
 
 /** 웹사이트 장 큰 글(11차 사용자: 웹사이트 제작이니 코드 같은 애니메이션으로 등장): 화면에 들어오면 위에 <h2>가 쳐지고,
@@ -402,6 +403,8 @@ function calc() {
   const d = c.defaults;
   const other0 = d.setup + d.monthly * 12 * d.years, pause0 = def.price, max0 = Math.max(other0, pause0, 1);
   const save0 = Math.max(0, other0 - pause0);
+  const unitOf = (n: number) => (n === 1 ? c.unitOne : c.unit);
+  const saveLabelFor = (y: number) => c.saveLabel.replace('{n}', `${y}${unitOf(y)}`);
   return `<div class="calc rv" data-calc>
       <div class="calc-intro"><h3 class="h3">${esc(c.title)}</h3><p class="calc-lead">${nl(c.lead)}</p></div>
       <div class="calc-form">
@@ -422,7 +425,7 @@ function calc() {
           <p class="other"><span>${esc(c.otherLabel)} ${esc(c.totalLabel)}</span><strong data-o="other">${money(other0)}</strong><i class="bar" data-bar="other" style="--w:${(other0 / max0).toFixed(4)}"></i></p>
           <p class="pause"><span>${esc(c.pauseLabel)} ${esc(c.totalLabel)}</span><strong data-o="pause">${money(pause0)}</strong><i class="bar" data-bar="pause" style="--w:${(pause0 / max0).toFixed(4)}"></i></p>
         </div>
-        <p class="calc-save" data-save${save0 > 0 ? '' : ' hidden'}><span>${esc(c.saveLabel)}</span><strong data-o="save">${money(save0)}</strong></p>
+        <p class="calc-save" data-save${save0 > 0 ? '' : ' hidden'}><span data-save-label="${esc(c.saveLabel)}">${esc(saveLabelFor(d.years))}</span><strong data-o="save">${money(save0)}</strong></p>
         <p class="sr" aria-live="polite" data-calc-live></p>
         <p class="calc-note">${esc(c.note)}</p>
       </div>
@@ -700,20 +703,23 @@ function miniLogo(id: string, anim = false) {
   return anim ? svg.replace('<svg ', '<svg class="lga" ').replace(/<ellipse /g, '<ellipse pathLength="1" ') : svg;
 }
 const ICON = '/brand/app-icon-192.png';
-/** 업종 전략 무대의 실제 음식·배달 봉투 사진(Higgsfield soul/cinema, 2026-12-06) */
+/** 업종 전략 무대의 실제 음식·배달 봉투·제품 사진(Higgsfield soul/cinema, 2026-12-06·07) */
 const FOOD = ['/media/strategy/kimchi.jpg', '/media/strategy/jeyuk.jpg', '/media/strategy/omelette.jpg']; // 휴대폰 그림 속 가게 앱 아이콘(미리보기 게시가 brand/ 경로를 옮겨 줌)
+const MENU_PHOTO: Record<string, string[]> = { food: FOOD, health: ['/media/strategy/omega3.jpg'] };
 
 function rebuildSec() {
   const r = C.rebuild;
   // 업체 대답은 가격 칸의 '베기' 효과(.gone)로 갈라지며 사라지고, 마지막 약속은 형광펜(.mark) — 사이트에 이미 있는 효과 그대로
-  const talk = r.talk.map((x, i) => `<li class="rv" style="--d:${i * 0.12}s"><p class="rb-q">“${esc(x.q)}”</p><p class="rb-a"><span class="gone" data-sp data-dur="1600" data-delay="${1400 + i * 1900}"><span class="g-t">“${esc(x.a)}”</span><span class="g-b" aria-hidden="true">“${esc(x.a)}”</span></span></p></li>`).join('');
+  const talkDur = 750, talkGap = 850, talkStart = 300;
+  const talk = r.talk.map((x, i) => `<li class="rv" style="--d:${i * 0.12}s"><p class="rb-q">“${esc(x.q)}”</p><p class="rb-a"><span class="gone" data-sp data-dur="${talkDur}" data-delay="${talkStart + i * talkGap}"><span class="g-t">“${esc(x.a)}”</span><span class="g-b" aria-hidden="true">“${esc(x.a)}”</span></span></p></li>`).join('');
+  const firstDelay = ((talkStart + (r.talk.length - 1) * talkGap + talkDur + 250) / 1000).toFixed(2);
   return `<section class="sec sec-paper rebuild" id="rebuild" aria-labelledby="rebuild-title">
   <div class="wrap rb-grid">
     <header class="sec-head"><p class="eyebrow rv">${esc(r.eyebrow)}</p><h2 class="h2 rv" id="rebuild-title">${lines(r.title)}</h2></header>
     <div class="rb-body">
       <p class="rb-ask rv">${esc(r.ask)}</p>
       <ul class="rb-talk">${talk}</ul>
-      <p class="rb-first rv">${LANG === 'ko' ? inkPhrase(esc(r.first), '이 말이 없습니다') : esc(r.first)}</p>
+      <p class="rb-first rv" style="--d:${(r.talk.length * 0.12).toFixed(2)}s">${inkPhrase(esc(r.first), LANG === 'ko' ? '이런 말이 없습니다' : "won't hear that from PAUSE STUDIO", 'mark', firstDelay)}</p>
     </div>
   </div>
 </section>`;
@@ -775,18 +781,18 @@ function strategyStage(c: KO.StrategyCase) {
   const lock = (title: string, sub: string, cls: string, when = '') => `<div class="sg-lock ${cls}">${when ? `<span class="sg-when">${esc(when)}</span>` : ''}<b class="sg-time">9:41</b><div class="sg-push"><img src="${ICON}" alt=""><div><b>${esc(p.store)}</b><span>${esc(title)}</span><small>${esc(sub)}</small></div><em>${esc(C.app.ph.now)}</em></div></div>`;
   const home = (cls: string) => `<div class="sg-home ${cls}"><div class="sg-hg">${'<i></i>'.repeat(9)}<span class="sg-ic"><img src="${ICON}" alt=""><em>${esc(p.store)}</em></span>${'<i></i>'.repeat(6)}</div></div>`;
   const shop = (cls: string, applied: string) => `<div class="sg-shop ${cls}">${sbar}<div class="sg-sh"><span class="xlg">${miniLogo(`sg-${c.key}-${cls}`)}</span><b>${esc(p.store)}</b></div>`
-    + `<ul class="sg-menu">${p.menu.map((m, k) => `<li>${c.key === 'food' ? `<img src="${FOOD[k]}" alt="">` : '<i></i>'}<span>${esc(m)}</span><b></b></li>`).join('')}</ul>`
+    + `<ul class="sg-menu">${p.menu.map((m, k) => `<li>${MENU_PHOTO[c.key]?.[k] ? `<img src="${MENU_PHOTO[c.key][k]}" alt="">` : '<i></i>'}<span>${esc(m)}</span><b></b></li>`).join('')}</ul>`
     + `<div class="sg-bar">${applied ? `<span class="sg-off">${esc(applied)}</span>` : ''}<span class="sg-btn">${esc(p.btn)}</span></div><div class="sg-done"><i></i><b>${esc(p.done)}</b></div></div>`;
   const tap = '<div class="sg-tap"><i></i></div>';
   if (c.key === 'food') {
-    const order = (cls: string, brand: string, fee: string) => `<div class="sg-tab ${cls}"><div class="sg-tb"><b>${brand}</b><span>${esc(p.order)}</span></div><div class="sg-tbb"><div class="sg-th"><img src="${FOOD[0]}" alt=""><img src="${FOOD[1]}" alt=""></div><p>${esc(p.item)}</p><dl><dt>주문 금액</dt><dd>$42.00</dd><dt class="fee">플랫폼 수수료</dt><dd class="fee">−${fee}</dd></dl><em>${esc(p.accept)}</em></div></div>`;
+    const order = (cls: string, brand: string, fee: string) => `<div class="sg-tab ${cls}"><div class="sg-tb"><b>${brand}</b><span>${esc(p.order)}</span></div><div class="sg-tbb"><div class="sg-th"><img src="${FOOD[0]}" alt=""><img src="${FOOD[1]}" alt=""></div><p>${esc(p.item)}</p><dl><dt>${esc(p.amountLabel || '')}</dt><dd>$42.00</dd><dt class="fee">${esc(p.feeLabel || '')}</dt><dd class="fee">−${fee}</dd></dl><em>${esc(p.accept)}</em></div></div>`;
     return `<div class="sg-stage food" aria-hidden="true">
       ${order('o1', 'Uber Eats', '$12.60')}${order('o2', 'DoorDash', '$11.80')}
       <div class="sg-pack"><img class="sg-bagimg" src="/media/strategy/bag.jpg" alt=""><div class="sg-flyer"><span>${esc(p.card)}</span><b>${esc(p.pct)}</b><i class="xlg">${miniLogo('sg-food-flyer')}</i></div><img class="sg-front" src="/media/strategy/bag.jpg" alt=""></div>
       <div class="pvph sg"><div class="xscr">${home('h1')}<div class="sg-sp"><span class="xspl">${miniLogo(`sg-${c.key}-sp`, true)}</span></div>${shop('s3', p.applied)}${lock(p.push, p.pushS, 's4')}${tap}</div></div>
     </div>`;
   }
-  return `<div class="sg-stage health" aria-hidden="true"><div class="pvph sg"><div class="xscr">${home('h1')}${lock(p.push1 ?? '', p.push1S ?? '', 's2', '오늘')}${lock(p.push, p.pushS, 's3', '30일 뒤')}<div class="sg-sp"><span class="xspl">${miniLogo(`sg-${c.key}-sp`, true)}</span></div>${shop('s4', '')}${tap}</div></div></div>`;
+  return `<div class="sg-stage health" aria-hidden="true"><div class="pvph sg"><div class="xscr">${home('h1')}${lock(p.push1 ?? '', p.push1S ?? '', 's2', p.when1 || '')}${lock(p.push, p.pushS, 's3', p.when2 || '')}<div class="sg-sp"><span class="xspl">${miniLogo(`sg-${c.key}-sp`, true)}</span></div>${shop('s4', '')}${tap}</div></div></div>`;
 }
 
 function strategySec() {
@@ -814,7 +820,7 @@ export function renderBody(lang: Lang = 'ko') {
     header(),
     '<main id="main">',
     // 2026-12-06 새 칸은 한국어부터(영어는 원어민 문구 확정 뒤)
-    hero(), LANG === 'ko' ? rebuildSec() : '', work(), LANG === 'ko' ? appSec() : '', LANG === 'ko' ? strategySec() : '', why(), who(),
+    hero(), rebuildSec(), work(), appSec(), strategySec(), why(), who(),
     chapter('website'), compare(), pricingSec(), fee(), processSec(),
     chapter('video'), film(), videoPricing(),
     faqSec(), manifesto(), contactSec(),

@@ -125,10 +125,10 @@ export const rebuild = {
   ask: '왜 다시 만드셨을까요?',
   talk: [
     { q: '예약 오면 주방에 알림 가게 해 주세요.', a: '그건 안 돼요.' },
-    { q: '메뉴 하나만 바꿔 주세요.', a: '수정은 유료예요.' },
+    { q: '오류 하나만 고쳐 주세요.', a: '수정은 유료예요.' },
     { q: '이 기능도 넣어 주실 수 있죠?', a: '추가 비용 있어요.' },
   ],
-  first: 'PAUSE STUDIO에는 이 말이 없습니다.', // 2026-12-06 사용자: '처음 만드신다면…'은 위 대화와 안 어울림
+  first: 'PAUSE STUDIO는 이런 말이 없습니다.', // 2026-12-07 사용자: 대화 효과가 다 끝난 뒤 마지막에 나오게, 문구도 교체(브랜드명은 항상 대문자)
 };
 
 /** [새] 앱 설치(PWA) — 쿡탑 설치 애니메이션을 PAUSE 로고로. 어려운 말(PWA) 쓰지 않음 */
@@ -170,14 +170,14 @@ export const strategy = {
       head: '우버이츠·도어대시를 우리 가게 광고판으로',
       steps: ['우버이츠·도어대시로 배달 주문이 들어오면', '포장할 때 "우리 가게 앱에서 주문하면 10% 할인" 전단지를 함께 넣고', '손님은 다음부터 수수료 없는 우리 가게 앱에서 주문', '할인·행사 소식은 알림으로 보내 다시 부릅니다'],
       end: '수수료 나가던 주문이, 우리 가게 주문이 됩니다.', note: '',
-      ph: { app: '', order: '새 주문 #1042', item: '김치찌개 2 · 제육볶음 1', accept: '접수', card: '우리 가게 앱에서 주문하면', pct: '10% 할인', store: '우리 가게', menu: ['김치찌개', '제육볶음', '계란말이'], applied: '앱 할인 10% 적용', btn: '주문하기', done: '주문 완료', push: '이번 주말 2+1 행사', pushS: '앱에서 주문하면 바로 적용돼요' },
+      ph: { app: '', order: '새 주문 #1042', item: '김치찌개 2 · 제육볶음 1', accept: '접수', card: '우리 가게 앱에서 주문하면', pct: '10% 할인', store: '우리 가게', menu: ['김치찌개', '제육볶음', '계란말이'], applied: '앱 할인 10% 적용', btn: '주문하기', done: '주문 완료', push: '이번 주말 2+1 행사', pushS: '앱에서 주문하면 바로 적용돼요', amountLabel: '주문 금액', feeLabel: '플랫폼 수수료' },
     },
     {
       key: 'health', label: '건강기능식품', pain: '한 번 사고 끝나는 손님,\n아깝지 않으세요?', painSub: '다시 사야 하는 제품인데, 다시 오지 않는 손님이 많습니다.',
       head: '떨어질 때쯤, 먼저 연락하는 가게로',
       steps: ['손님 폰에 우리 가게 앱을 설치해 두고', '새 제품·할인 소식은 알림으로', '드시던 제품이 떨어질 때쯤 재주문 알림', '알림을 눌러 바로 다시 주문'],
       end: '한 번 산 손님이, 다시 사는 손님이 됩니다.', note: '',
-      ph: { app: '우리 가게', order: '', item: '', accept: '', card: '', pct: '', store: '우리 가게', menu: ['오메가3 90정'], applied: '', btn: '다시 주문하기', done: '주문 완료 · 내일 도착', push: '드시던 오메가3, 곧 떨어질 때예요', pushS: '눌러서 바로 다시 주문하기', push1: '신제품이 나왔어요', push1S: '앱 회원은 15% 할인' },
+      ph: { app: '우리 가게', order: '', item: '', accept: '', card: '', pct: '', store: '우리 가게', menu: ['오메가3 90정'], applied: '', btn: '다시 주문하기', done: '주문 완료 · 내일 도착', push: '드시던 오메가3, 곧 떨어질 때예요', pushS: '눌러서 바로 다시 주문하기', push1: '신제품이 나왔어요', push1S: '앱 회원은 15% 할인', when1: '오늘', when2: '30일 뒤' },
     },
   ] as StrategyCase[],
   example: '예시 업종', // 2026-12-06 사용자: 음식점·건강기능식품이 예시라는 걸 알게
@@ -185,7 +185,7 @@ export const strategy = {
 };
 export type StrategyCase = {
   key: string; label: string; pain: string; painSub: string; head: string; steps: string[]; end: string; note: string;
-  ph: { app: string; order: string; item: string; accept: string; card: string; pct: string; store: string; menu: string[]; applied: string; btn: string; done: string; push: string; pushS: string; push1?: string; push1S?: string };
+  ph: { app: string; order: string; item: string; accept: string; card: string; pct: string; store: string; menu: string[]; applied: string; btn: string; done: string; push: string; pushS: string; push1?: string; push1S?: string; amountLabel?: string; feeLabel?: string; when1?: string; when2?: string };
 };
 
 export const why = {
@@ -373,14 +373,15 @@ export const fee = {
     /** 입력칸임을 알 수 있게(2026-10-09 사용자: 직접 입력하는 칸인지 잘 모르겠음) */
     inputHint: '직접 입력',
     placeholder: '금액 입력',
-    pauseLabel: 'PAUSE Studio',
+    pauseLabel: 'PAUSE STUDIO',
     setupLabel: '초기 제작비',
     /** 2026-10-09 사용자: '월 관리비(유지보수 포함)'으로, 타사 칸 기본값 초기 제작비 500 · 월 관리비 150(바로 고쳐 넣을 수 있음) */
     monthlyLabel: '월 관리비(유지보수 포함)',
     defaults: { setup: 500, monthly: 150, years: 5 },
     yearsLabel: '기간',
     totalLabel: '총비용',
-    saveLabel: 'PAUSE Studio로 아끼는 금액',
+    /** {n}은 선택한 기간으로 자동 교체(예: 5년간)(2026-12-07 사용자: 몇 년 아끼는지도 보여 달라) */
+    saveLabel: 'PAUSE STUDIO로 {n}간 아끼는 금액',
     unit: '년',
     unitOne: '년',
     /** PAUSE 쪽 초기 제작비: 플랜을 고를 수 있게, 기본 선택 = STARTER(2026-10-08 사용자) */
@@ -390,7 +391,7 @@ export const fee = {
       { key: 'business', label: 'BUSINESS', price: 4490, suffix: '부터' },
     ] as { key: string; label: string; price: number; suffix?: string }[],
     vs: 'VS',
-    note: 'PAUSE Studio 쪽은 고르신 플랜의 가격 기준이며, BUSINESS는 시작 가격입니다. 도메인 등 외부 서비스 비용은 양쪽 모두 별도라 계산에서 뺐습니다.',
+    note: 'PAUSE STUDIO 쪽은 고르신 플랜의 가격 기준이며, BUSINESS는 시작 가격입니다. 도메인 등 외부 서비스 비용은 양쪽 모두 별도라 계산에서 뺐습니다.',
   },
   /** 사진 대신 글자로 보여주는 1년치 관리비 내역(사용자: 영수증 사진 사용 안 함) */
   ledger: {

@@ -525,6 +525,8 @@ export function initCalc() {
   const outYears = $('[data-o="years"]', root)!;
   const bars = { other: $('[data-bar="other"]', root), pause: $('[data-bar="pause"]', root) };
   const saveBox = $('[data-save]', root);
+  const saveLabelEl = $('.calc-save > span[data-save-label]', root);
+  const saveTpl = saveLabelEl?.dataset.saveLabel || '';
   const live = $('[data-calc-live]', root);
   const labels = $$('.calc-out p > span:first-child, .calc-save > span', root).map((s) => s.textContent || '');
   const unitOf = (n: number) => (n === 1 ? T.unitOne : T.unit);
@@ -549,6 +551,7 @@ export function initCalc() {
     const pause = pauseSetup();
     const save = Math.max(0, other - pause);
     outYears.textContent = `${y}${unitOf(y)}`;
+    if (saveLabelEl && saveTpl) saveLabelEl.textContent = saveTpl.replace('{n}', `${y}${unitOf(y)}`);
     if (pauseSetupEl) {
       pauseSetupEl.textContent = money(pause);
       const suffix = plan()?.dataset.suffix;
@@ -566,7 +569,7 @@ export function initCalc() {
     clearTimeout(liveTimer);
     liveTimer = window.setTimeout(() => {
       if (!live || !touched || !(a || m)) return;
-      live.textContent = `${labels[0]} ${money(other)}, ${labels[1]} ${money(pause)}${save > 0 ? `, ${labels[2]} ${money(save)}` : ''}`;
+      live.textContent = `${labels[0]} ${money(other)}, ${labels[1]} ${money(pause)}${save > 0 ? `, ${saveLabelEl?.textContent || labels[2]} ${money(save)}` : ''}`;
     }, 700);
   };
   // 깜빡이는 입력 표시를 숫자 바로 뒤에(값이 없으면 '금액 입력' 앞): 입력칸과 같은 글꼴의 보이지 않는 글자로 폭을 잼

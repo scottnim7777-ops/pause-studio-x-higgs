@@ -152,7 +152,7 @@ section{padding:var(--sec-pad) 0}
 .plan p{margin-top:14px;color:var(--cream-2);text-wrap:pretty;font-size:clamp(15.5px,.9vw,17.5px)}
 .plan.hl p{color:rgba(12,12,11,.78)}
 .note{margin-top:28px;color:var(--cream-3);font-size:clamp(16px,.8vw,16px);max-width:52em;text-wrap:pretty}
-.faq{margin-top:clamp(32px,3vw,52px);border-top:1px solid var(--paper-line)}
+.faq{margin-top:clamp(32px,3vw,52px);padding-top:8px;border-top:1px solid var(--paper-line)}
 .faq details{border-bottom:1px solid var(--paper-line)}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-family:var(--f-display);font-size:clamp(20px,1.5vw,28px);line-height:1.3}
 .faq summary::-webkit-details-marker{display:none}

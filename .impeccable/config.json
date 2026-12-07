@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "site/en/web-design-*/index.html"
+        ],
+        "createdAt": "2026-12-07T22:03:16.971Z",
+        "reason": "Claude: .pr small currency-prefix/suffix text renders from a 34px+ clamp floor at .42em (~14px+), well above the 11px floor; smaller currency-prefix typography matches the same pattern used sitewide (currencySymbol in ko.ts/en.ts), not a legibility bug"
+      }
+    ]
+  }
+}

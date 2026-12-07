@@ -785,10 +785,11 @@ function strategyStage(c: KO.StrategyCase) {
     + `<div class="sg-bar">${applied ? `<span class="sg-off">${esc(applied)}</span>` : ''}<span class="sg-btn">${esc(p.btn)}</span></div><div class="sg-done"><i></i><b>${esc(p.done)}</b></div></div>`;
   const tap = '<div class="sg-tap"><i></i></div>';
   if (c.key === 'food') {
-    const order = (cls: string, brand: string, fee: string) => `<div class="sg-tab ${cls}"><div class="xsb"><span>9:41</span><span class="xsbr"><i></i><i></i><i></i></span></div><div class="sg-tb"><b>${brand}</b><span>${esc(p.order)}</span></div><div class="sg-tbb"><div class="sg-th"><img src="${FOOD[0]}" alt=""><img src="${FOOD[1]}" alt=""></div><p>${esc(p.item)}</p><dl><dt>${esc(p.amountLabel || '')}</dt><dd>$42.00</dd><dt class="fee">${esc(p.feeLabel || '')}</dt><dd class="fee">−${fee}</dd></dl><em>${esc(p.accept)}</em></div></div>`;
+    const payoutLabel = LANG === 'ko' ? '받는 금액' : 'You get';
+    const order = (cls: string, brand: string, fee: string, payout: string) => `<div class="sg-tab ${cls}"><div class="sg-tbh"><div class="xsb"><span>9:41</span><span class="xsbr"><i></i><i></i><i></i></span></div><div class="sg-tb"><b>${brand}</b><span>${esc(p.order)}</span></div></div><div class="sg-tbb"><div class="sg-th"><img src="${FOOD[0]}" alt=""><img src="${FOOD[1]}" alt=""></div><p>${esc(p.item)}</p><dl><dt>${esc(p.amountLabel || '')}</dt><dd>$42.00</dd><dt class="fee">${esc(p.feeLabel || '')}</dt><dd class="fee">−${fee}</dd></dl><div class="sg-tbr"><dl><dt class="pay">${payoutLabel}</dt><dd class="pay">${payout}</dd></dl><em>${esc(p.accept)}</em></div></div></div>`;
     return `<div class="sg-stage food" aria-hidden="true">
-      ${order('o1', 'Uber Eats', '$12.60')}${order('o2', 'DoorDash', '$11.80')}
-      <div class="sg-pack"><img class="sg-bagimg" src="/media/strategy/bag.jpg" alt=""><div class="sg-flyer"><span>${esc(p.card)}</span><b>${esc(p.pct)}</b><i class="xlg">${miniLogo('sg-food-flyer')}</i></div></div>
+      ${order('o1', 'Uber Eats', '$12.60', '$29.40')}${order('o2', 'DoorDash', '$11.80', '$30.20')}
+      <div class="sg-pack"><img class="sg-bagimg" src="/media/strategy/bag.jpg" alt=""><div class="sg-flyer"><span>${esc(p.card)}</span><b>${esc(p.pct)}</b><i class="xlg">${miniLogo('sg-food-flyer')}</i></div><img class="sg-front" src="/media/strategy/bag-front.png" alt=""></div>
       <div class="pvph sg"><div class="xscr">${home('h1')}<div class="sg-sp"><span class="xspl">${miniLogo(`sg-${c.key}-sp`, true)}</span></div>${shop('s3', p.applied)}${lock(p.push, p.pushS, 's4')}${tap}</div></div>
     </div>`;
   }

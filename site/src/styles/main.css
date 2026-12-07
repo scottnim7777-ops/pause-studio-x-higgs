@@ -1613,29 +1613,35 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .pvph.sg .sg-tap { inset: auto; left: -17px; top: -17px; width: 34px; height: 34px; z-index: 9; opacity: 0; }
 .pvph.sg .sg-tap i { display: block; width: 100%; height: 100%; border-radius: 50%; background: rgba(30, 34, 40, .38); box-shadow: 0 0 0 3px rgba(255, 255, 255, .85), 0 4px 10px rgba(0, 0, 0, .25); }
 /* 주문 알림(우버이츠·도어대시): 사장님 폰에 뜨는 화면 — 다른 장면과 같은 기기 테두리(.pvph) 언어 */
-.sg-tab { left: 44px; right: 44px; top: 46px; height: 352px; border-radius: 32px; background: #1C2027; padding: 7px; box-shadow: 0 18px 40px rgba(20, 24, 30, .3), inset 0 0 0 1.5px #3a404a; opacity: 0; }
-.sg-tab .xsb { height: 26px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 10px; font-weight: 700; color: #fff; background: #0B0B0B; border-radius: 26px 26px 0 0; }
-.sg-tab .xsbr { display: flex; gap: 3px; } .sg-tab .xsbr i { width: 12px; height: 6px; border-radius: 2px; background: #fff; opacity: .85; }
-.sg-tb { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; color: #fff; }
+/* 실제 폰(.pvph)과 정확히 같은 자리·같은 비율 — 같은 폰이 알림을 받다가 홈 화면으로 넘어가는 것처럼 보이게 */
+.sg-tab { left: 74px; top: 18px; width: 212px; height: 424px; border-radius: 32px; background: #1C2027; padding: 7px; box-shadow: 0 18px 40px rgba(20, 24, 30, .22), inset 0 0 0 1.5px #3a404a; opacity: 0; }
+.sg-tbh { border-radius: 25px 25px 0 0; overflow: hidden; }
+.sg-tab.o1 .sg-tbh { background: #06C167; }
+.sg-tab.o2 .sg-tbh { background: #FF3008; }
+.sg-tab .xsb { height: 26px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 10px; font-weight: 700; color: #fff; }
+.sg-tab .xsbr { display: flex; gap: 3px; } .sg-tab .xsbr i { width: 12px; height: 6px; border-radius: 2px; background: #fff; opacity: .9; }
+.sg-tb { height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; color: #fff; }
 .sg-tb b { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
-.sg-tb span { font-size: 11px; opacity: .9; }
-.sg-tab.o1 .sg-tb { background: #06C167; color: #0B0B0B; }
-.sg-tab.o2 .sg-tb { background: #FF3008; }
-.sg-tbb { height: calc(100% - 26px - 44px); border-radius: 0 0 25px 25px; background: #fff; color: #141311; padding: 16px; display: grid; align-content: start; gap: 10px; }
-.sg-tbb p { font-size: 14px; font-weight: 700; }
+.sg-tb span { font-size: 11px; opacity: .92; }
+.sg-tbb { height: calc(100% - 26px - 40px); border-radius: 0 0 25px 25px; background: #fff; color: #141311; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.sg-tbb p { font-size: 13.5px; font-weight: 700; }
 .sg-th { display: flex; gap: 8px; }
-.sg-th img { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
-.sg-tbb dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-size: 12.5px; }
+.sg-th img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+.sg-tbb dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-size: 12px; }
 .sg-tbb dt { color: #6B655C; }
 .sg-tbb dd { text-align: right; font-weight: 700; }
 .sg-tbb .fee { color: #D93A1F; }
-.sg-tbb dd.fee { padding: 0 6px; border-radius: 4px; }
-.sg-tbb em { justify-self: end; margin-top: 6px; font-style: normal; font-size: 12px; font-weight: 700; color: #fff; background: #141311; border-radius: 8px; padding: 7px 16px; }
-/* 포장: 실제 배달 봉투 사진 위로 전단지가 떨어져 내려와 잠시 보이다 봉투 입구 속으로 사라짐(휴대폰 밖) */
+.sg-tbr { margin-top: auto; display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #ECE8E1; }
+.sg-tbr dl { margin: 0; }
+.sg-tbb dt.pay { color: #141311; font-weight: 700; }
+.sg-tbb dd.pay { font-size: 15px; }
+.sg-tbb em { display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 700; color: #fff; background: #141311; border-radius: 19px; height: 38px; }
+/* 포장: 실제 배달 봉투 사진 위로 전단지가 떨어져 봉투 입구에 잠시 보였다가 앞면(bag-front.png, 봉투 몸통·손잡이만 남기고 나머지는 투명) 뒤로 내려가 가려짐(휴대폰 밖) */
 .sg-pack { inset: 0; opacity: 0; }
 .sg-pack > * { position: absolute; }
-.sg-bagimg { inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.sg-flyer { left: 116px; top: 60px; width: 128px; height: 140px; padding: 14px 12px; border-radius: 2px; background: #FCEED8; color: #141311; display: grid; align-content: start; gap: 6px; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); transform-origin: 50% 0; z-index: 2; }
+.sg-bagimg, .sg-front { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sg-front { z-index: 3; }
+.sg-flyer { left: 116px; top: 65px; width: 128px; height: 140px; padding: 14px 12px; border-radius: 2px; background: #FCEED8; color: #141311; display: grid; align-content: start; gap: 6px; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); transform-origin: 50% 0; z-index: 2; }
 .sg-flyer span { font-size: 11px; line-height: 1.4; }
 .sg-flyer b { font-family: var(--f-display); font-weight: var(--w-display); font-size: 30px; line-height: 1.05; letter-spacing: -.03em; }
 .sg-flyer .xlg { margin-top: 10px; display: block; width: 74px; color: #141311; }
@@ -1694,13 +1700,11 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 @keyframes fO2 { 0%, 10.5% { opacity: 0; transform: translateY(16px); } 12.5%, 20.5% { opacity: 1; transform: none; } 22%, 100% { opacity: 0; transform: translateY(-10px); } }
 @keyframes fFee { 0%, 4%, 10.5%, 15%, 21%, 100% { background: transparent; } 5.5%, 9.5%, 16.5%, 20% { background: rgba(217, 58, 31, .14); } }
 @keyframes fPack { 0%, 22% { opacity: 0; } 23.5%, 42.5% { opacity: 1; } 44%, 100% { opacity: 0; } }
-/* 전단지: 위에서 팔랑이며 떨어져(읽을 시간) → 봉투 입구 속으로 가라앉듯 사라짐 */
+/* 전단지: 위에서 팔랑이며 떨어져 봉투 입구에서 잠시 읽히고 → 봉투 앞면(bag-front.png) 뒤로 내려가 가려짐 */
 @keyframes fFly {
-  0%, 22% { transform: translateY(-220px) rotate(-8deg) scale(1.1); opacity: 0; }
-  25% { opacity: 1; }
-  29%, 35% { transform: translateY(0) rotate(-2deg) scale(1); opacity: 1; }
-  41% { transform: translateY(46px) rotate(2deg) scale(.7); opacity: 0; }
-  100% { transform: translateY(46px) rotate(2deg) scale(.7); opacity: 0; }
+  0%, 22% { transform: translateY(-230px) rotate(-8deg) scale(1.08); }
+  30%, 35% { transform: translateY(0) rotate(-2deg) scale(1); }
+  41%, 100% { transform: translateY(75px) rotate(1deg) scale(1); }
 }
 @keyframes fPh { 0%, 43.5% { opacity: 0; transform: translateY(20px); } 45%, 99% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes fHome { 0%, 50.5% { opacity: 1; } 52%, 100% { opacity: 0; } }

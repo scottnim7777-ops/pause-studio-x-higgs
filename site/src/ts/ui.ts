@@ -1032,7 +1032,10 @@ export function initDemos() {
         const on = j === i;
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
-        panels[j]!.hidden = !on;
+        const panel = panels[j]!;
+        panel.hidden = !on;
+        // 탭 전환이 눈에 띄게(2026-12-08 사용자: 바뀐 게 확실히 보이게) — 새 장면은 항상 처음부터, 살짝 떠오르며 등장
+        if (on && motion.allowed) panel.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
       });
       if (focus) tabs[i].focus();
     };

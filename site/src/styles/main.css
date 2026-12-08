@@ -1662,7 +1662,7 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 .pvph.sg .sg-menu li i { height: 38px; border-radius: 7px; background: linear-gradient(135deg, #E7DFD1, #CFC3AE); }
 .pvph.sg .sg-menu li img { width: 38px; height: 38px; border-radius: 7px; object-fit: cover; display: block; }
 .pvph.sg .sg-menu li b { height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #141311; }
-.pvph.sg .sg-bar { inset: auto 24px 14px; display: grid; justify-items: center; gap: 5px; }
+.pvph.sg .sg-bar { position: absolute; inset: auto 24px 14px; display: grid; justify-items: center; gap: 5px; }
 .pvph.sg .sg-off { font-size: 9px; font-weight: 700; color: #141311; background: #FCEED8; border-radius: 9px; padding: 3px 9px; }
 .pvph.sg .sg-btn { display: grid; place-items: center; width: auto; min-width: 96px; padding: 0 18px; height: 30px; border-radius: 15px; background: #141311; color: #FCEED8; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
 .pvph.sg .sg-done { inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; background: rgba(244, 242, 238, .97); opacity: 0; }
@@ -1702,8 +1702,8 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 @keyframes fPack { 0%, 22% { opacity: 0; } 23.5%, 42.5% { opacity: 1; } 44%, 100% { opacity: 0; } }
 /* 전단지: 중력감 있게 떨어져(가속) 봉투 앞에서 확실히 읽히고(이때는 앞면 마스크보다 위라 손잡이에 가려지지 않음) → 봉투 손잡이 뒤로 내려가며 가려짐 */
 @keyframes fFly {
-  0%, 22% { transform: translateY(-240px) rotate(-10deg) scale(1.1); z-index: 4; animation-timing-function: cubic-bezier(.55, .06, .7, .2); }
-  29% { transform: translateY(2px) rotate(-1deg) scale(1.02); z-index: 4; animation-timing-function: var(--ease); }
+  0%, 19% { transform: translateY(-240px) rotate(-10deg) scale(1.1); z-index: 4; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  30% { transform: translateY(2px) rotate(-1deg) scale(1.02); z-index: 4; animation-timing-function: var(--ease); }
   35.9% { transform: translateY(0) rotate(-2deg) scale(1); z-index: 4; }
   36% { z-index: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   41%, 100% { transform: translateY(75px) rotate(1deg) scale(1); z-index: 2; }
@@ -1718,7 +1718,7 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 @keyframes fBtn { 0%, 61% { transform: none; } 61.8% { transform: scale(.94); } 63%, 100% { transform: none; } }
 @keyframes fLock { 0%, 71.5% { opacity: 0; } 73.5%, 99% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes fPush { 0%, 76% { transform: translateY(-260%); opacity: 0; } 79%, 98% { transform: none; opacity: 1; } 100% { opacity: 0; } }
-@keyframes fTap { 0%, 46% { transform: translate(200px, 440px); opacity: 0; } 47% { transform: translate(200px, 440px); opacity: 1; } 49.3% { transform: translate(76px, 162px) scale(1); } 49.8% { transform: translate(76px, 162px) scale(.8); } 50.6% { transform: translate(76px, 162px) scale(1); opacity: 1; } 52%, 56% { transform: translate(200px, 440px); opacity: 0; } 57% { opacity: 1; } 60.8% { transform: translate(150px, 378px) scale(1); } 61.5% { transform: translate(150px, 378px) scale(.8); } 62.5% { transform: translate(150px, 378px) scale(1); opacity: 1; } 64.5%, 100% { transform: translate(200px, 440px); opacity: 0; } }
+@keyframes fTap { 0%, 46% { transform: translate(200px, 440px); opacity: 0; } 47% { transform: translate(200px, 440px); opacity: 1; } 49.3% { transform: translate(76px, 162px) scale(1); } 49.8% { transform: translate(76px, 162px) scale(.8); } 50.6% { transform: translate(76px, 162px) scale(1); opacity: 1; } 52%, 56% { transform: translate(200px, 440px); opacity: 0; } 57% { opacity: 1; } 60.8% { transform: translate(99px, 381px) scale(1); } 61.5% { transform: translate(99px, 381px) scale(.8); } 62.5% { transform: translate(99px, 381px) scale(1); opacity: 1; } 64.5%, 100% { transform: translate(200px, 440px); opacity: 0; } }
 
 /* 건강기능식품 14초: 홈 0–20 · 신제품 알림(오늘) 20–45 · 재주문 알림(30일 뒤) 45–70 · 다시 주문 70–100 */
 .sg-stage.health .h1 { animation-name: hHome; }
@@ -1744,7 +1744,7 @@ html.pt-hold .pt.lift { animation: none; clip-path: inset(0 0 100% 0); transitio
 @keyframes hWord { 0%, 70.5% { opacity: 0; transform: translateY(30%); } 73%, 100% { opacity: 1; transform: none; } }
 @keyframes hDone { 0%, 85% { opacity: 0; } 87%, 100% { opacity: 1; } }
 @keyframes hBtn { 0%, 82.5% { transform: none; } 83.2% { transform: scale(.94); } 84.5%, 100% { transform: none; } }
-@keyframes hTap { 0%, 6% { transform: translate(200px, 440px); opacity: 0; } 7% { opacity: 1; } 10% { transform: translate(76px, 162px) scale(1); } 10.6% { transform: translate(76px, 162px) scale(.8); } 11.5% { transform: translate(76px, 162px) scale(1); opacity: 1; } 13%, 58% { transform: translate(200px, 300px); opacity: 0; } 60% { opacity: 1; } 64% { transform: translate(110px, 162px) scale(1); } 64.8% { transform: translate(110px, 162px) scale(.8); } 66% { transform: translate(110px, 162px) scale(1); opacity: 1; } 69%, 78% { transform: translate(200px, 440px); opacity: 0; } 79% { opacity: 1; } 82.5% { transform: translate(150px, 378px) scale(1); } 83.2% { transform: translate(150px, 378px) scale(.8); } 84.5% { transform: translate(150px, 378px) scale(1); opacity: 1; } 87%, 100% { transform: translate(200px, 440px); opacity: 0; } }
+@keyframes hTap { 0%, 6% { transform: translate(200px, 440px); opacity: 0; } 7% { opacity: 1; } 10% { transform: translate(76px, 162px) scale(1); } 10.6% { transform: translate(76px, 162px) scale(.8); } 11.5% { transform: translate(76px, 162px) scale(1); opacity: 1; } 13%, 58% { transform: translate(200px, 300px); opacity: 0; } 60% { opacity: 1; } 64% { transform: translate(99px, 182px) scale(1); } 64.8% { transform: translate(99px, 182px) scale(.8); } 66% { transform: translate(99px, 182px) scale(1); opacity: 1; } 69%, 78% { transform: translate(200px, 440px); opacity: 0; } 79% { opacity: 1; } 82.5% { transform: translate(99px, 381px) scale(1); } 83.2% { transform: translate(99px, 381px) scale(.8); } 84.5% { transform: translate(99px, 381px) scale(1); opacity: 1; } 87%, 100% { transform: translate(200px, 440px); opacity: 0; } }
 
 /* 단계 글 강조(무대와 같은 때) */
 #sg-food .sgs .k1 { animation-name: sgSf1; } #sg-food .sgs .k2 { animation-name: sgSf2; } #sg-food .sgs .k3 { animation-name: sgSf3; } #sg-food .sgs .k4 { animation-name: sgSf4; }

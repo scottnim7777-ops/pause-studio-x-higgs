@@ -102,14 +102,27 @@ console.log("PAUSE_RENDER " + task.spaceId + " " + report);
         print("Standalone Chrome unavailable. Rendering with ego-browser.", flush=True)
         image, height, sections = capture_in_ego()
 
-    half = image.resize((750, height), Image.Resampling.LANCZOS)
-    image.save(here / "pause-ad-long.jpg", quality=94, subsampling=0, optimize=True)
-    half.save(here / "pause-ad-long-750.jpg", quality=93, subsampling=0, optimize=True)
-    if "--review" in sys.argv:
-        for index, top in enumerate(range(0, height, 880)):
-            half.crop((0, top, 750, min(top + 880, height))).save(
-                here / f".review-{index:02d}.jpg", quality=92
-            )
+    if len(sections) != 3 or sections[0] != 0:
+        raise SystemExit(f"Expected three ad parts starting at 0. Got {sections}.")
+    bounds = list(zip(sections, [*sections[1:], height]))
+    heights = [bottom - top for top, bottom in bounds]
+    if any(not 0 < part_height <= 4300 for part_height in heights):
+        raise SystemExit(f"Each part must be 1–4300 px high. Got {heights}.")
 
-print(f"1500 x {height * 2}, 750 x {height}. Section starts: {sections}")
+    for index, ((top, bottom), part_height) in enumerate(zip(bounds, heights), 1):
+        part = image.crop((0, top * 2, 1500, bottom * 2))
+        half = part.resize((750, part_height), Image.Resampling.LANCZOS)
+        part.save(directory / f"pause-ad-{index}@2x.jpg", quality=94, subsampling=0, optimize=True)
+        half.save(directory / f"pause-ad-{index}.jpg", quality=93, subsampling=0, optimize=True)
+        if "--review" in sys.argv:
+            depth = min(560, part_height)
+            half.crop((0, 0, 750, depth)).save(here / f".review-{index}-top.jpg", quality=92)
+            half.crop((0, part_height - depth, 750, part_height)).save(
+                here / f".review-{index}-bottom.jpg", quality=92
+            )
+    for output in directory.glob("pause-ad-*.jpg"):
+        output.replace(here / output.name)
+
+for index, part_height in enumerate(heights, 1):
+    print(f"Part {index}: 750 x {part_height}, 1500 x {part_height * 2}")
 PY

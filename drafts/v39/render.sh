@@ -126,6 +126,9 @@ console.log("PAUSE_RENDER " + task.spaceId + " " + report);
             combined.paste(upload, (0, top))
         if "--review" in sys.argv:
             depth = min(560, part_height)
+            half.resize((300, round(part_height * 300 / 750)), Image.Resampling.LANCZOS).save(
+                here / f".review-{index}-300.jpg", quality=93, subsampling=0
+            )
             half.crop((0, 0, 750, depth)).save(here / f".review-{index}-top.jpg", quality=92)
             half.crop((0, part_height - depth, 750, part_height)).save(
                 here / f".review-{index}-bottom.jpg", quality=92

@@ -7,6 +7,7 @@ from pathlib import Path
 import json
 import os
 import re
+from shutil import copyfile
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -14,6 +15,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 
 here = Path.cwd()
+output_dir = here
 chrome = Path("C:/Program Files/Google/Chrome/Application/chrome.exe")
 page = (here / "ad.html").as_uri()
 
@@ -30,10 +32,10 @@ with TemporaryDirectory(prefix=".render-", dir=here) as temp:
         return subprocess.run([*common, *args], capture_output=True, check=True, timeout=18)
 
     def dimensions(report):
-        height, overflow, missing, *sections = map(int, report.split(","))
+        height, overflow, missing, *cuts = map(int, report.split(","))
         if overflow or missing:
             raise SystemExit(f"Layout check failed. Overflow: {overflow}, missing images: {missing}")
-        return height, sections
+        return height, cuts
 
     def capture_in_ego():
         # The approved browser can render locally when standalone Chrome cannot start.
@@ -73,7 +75,7 @@ console.log("PAUSE_RENDER " + task.spaceId + " " + report);
             subprocess.run(["ego-browser", "nodejs", "-e",
                             f"await (await taskSpace({report[1]})).finish({{ keep: [] }})"],
                            check=True, timeout=20)
-        height, sections = dimensions(report[2])
+        height, cuts = dimensions(report[2])
         image = Image.new("RGB", (1500, height * 2))
         top = 0
         for path in sorted(directory.glob("slice-*.png")):
@@ -84,14 +86,14 @@ console.log("PAUSE_RENDER " + task.spaceId + " " + report);
                 top += tile.height
         if top != image.height:
             raise SystemExit(f"Unexpected combined image height: {top}")
-        return image, height, sections
+        return image, height, cuts
 
     try:
         markup = run_chrome("--dump-dom", "--window-size=750,900", page + "?measure").stdout
         report = re.search(rb'data-render="([0-9,]+)"', markup)
         if not report:
             raise RuntimeError("Chrome did not report the layout dimensions.")
-        height, sections = dimensions(report[1].decode("ascii"))
+        height, cuts = dimensions(report[1].decode("ascii"))
         png = directory / "ad.png"
         run_chrome(f"--window-size=750,{height}", "--screenshot=" + png.as_posix(), page)
         with Image.open(png) as screenshot:
@@ -100,29 +102,46 @@ console.log("PAUSE_RENDER " + task.spaceId + " " + report);
             image = screenshot.convert("RGB")
     except (OSError, subprocess.SubprocessError, RuntimeError):
         print("Standalone Chrome unavailable. Rendering with ego-browser.", flush=True)
-        image, height, sections = capture_in_ego()
+        image, height, cuts = capture_in_ego()
 
-    if len(sections) != 3 or sections[0] != 0:
-        raise SystemExit(f"Expected three ad parts starting at 0. Got {sections}.")
-    bounds = list(zip(sections, [*sections[1:], height]))
+    if len(cuts) != 2 or not 0 < cuts[0] < cuts[1] < height:
+        raise SystemExit(f"Expected two ordered cuts within the poster. Got {cuts}.")
+    bounds = list(zip([0, *cuts], [*cuts, height]))
     heights = [bottom - top for top, bottom in bounds]
     if any(not 0 < part_height <= 4300 for part_height in heights):
         raise SystemExit(f"Each part must be 1–4300 px high. Got {heights}.")
 
+    for cut in cuts:
+        band = image.crop((0, 2 * (cut - 8), 1500, 2 * (cut + 8)))
+        if any(low != high for low, high in band.getextrema()):
+            raise SystemExit(f"Cut at {cut}px must be centered in a solid background gap.")
+
+    combined = Image.new("RGB", (750, height))
     for index, ((top, bottom), part_height) in enumerate(zip(bounds, heights), 1):
         part = image.crop((0, top * 2, 1500, bottom * 2))
         half = part.resize((750, part_height), Image.Resampling.LANCZOS)
-        part.save(directory / f"pause-ad-{index}@2x.jpg", quality=94, subsampling=0, optimize=True)
-        half.save(directory / f"pause-ad-{index}.jpg", quality=93, subsampling=0, optimize=True)
+        output = directory / f"pause-ad-{index}.jpg"
+        half.save(output, quality=93, subsampling=0, optimize=True)
+        with Image.open(output) as upload:
+            combined.paste(upload, (0, top))
         if "--review" in sys.argv:
             depth = min(560, part_height)
             half.crop((0, 0, 750, depth)).save(here / f".review-{index}-top.jpg", quality=92)
             half.crop((0, part_height - depth, 750, part_height)).save(
                 here / f".review-{index}-bottom.jpg", quality=92
             )
+    for cut in cuts:
+        band = combined.crop((0, cut - 8, combined.width, cut + 8))
+        if any(low != high for low, high in band.getextrema()):
+            raise SystemExit(f"Exported JPEGs do not match across cut at {cut}px.")
+    combined.save(directory / "pause-ad-all.jpg", quality=95, subsampling=0, optimize=True)
+
+    output_dir.mkdir(exist_ok=True)
     for output in directory.glob("pause-ad-*.jpg"):
-        output.replace(here / output.name)
+        copyfile(output, output_dir / output.name)
 
 for index, part_height in enumerate(heights, 1):
-    print(f"Part {index}: 750 x {part_height}, 1500 x {part_height * 2}")
+    top, bottom = bounds[index - 1]
+    print(f"Part {index}: 750 x {part_height}, y={top}–{bottom}px")
+print(f"Combined: 750 x {height}")
 PY

@@ -27,8 +27,9 @@ img { display: block; width: 100%; height: auto }
 .logo { width: 132px }
 .inset { padding-inline: var(--edge) }
 
-.hero { padding: 24px var(--edge) 36px; background: var(--pale) }
-.hero h1 { margin-top: 22px; padding-top: 20px; border-top: var(--rule); font-weight: 900; line-height: .97; letter-spacing: var(--tracking) }
+.hero .logo { width: 336px }
+.hero { padding: 28px var(--edge) 36px; background: var(--pale) }
+.hero h1 { margin-top: 32px; padding-top: 20px; border-top: var(--rule); font-weight: 900; line-height: .97; letter-spacing: var(--tracking) }
 .hero h1 span { display: block; white-space: nowrap; width: max-content; transform-origin: left }
 .hero h1 span:nth-child(1) { font-size: 191px }
 .hero h1 span:nth-child(2) { font-size: 215px; transform: scaleX(1.16) }
@@ -45,7 +46,9 @@ img { display: block; width: 100%; height: auto }
 .thought { padding-block: 60px; background: var(--pale); border-block: var(--rule); font: 400 42px/1.46 Maru, serif; letter-spacing: -.025em }
 .thought p:last-child { padding-top: 22px; margin-top: 22px; border-top: var(--rule); font-size: 51px }
 .thought p:last-child .fit-line { display: block }
-.problem { padding-block: 52px }
+.problem { padding-block: 52px 0 }
+.render-gap { position: relative; height: 80px }
+.render-cut { position: absolute; top: 50% }
 .problem h2 { font-size: 108px }
 .scattered { margin-block: 32px; padding-block: 18px; border-block: var(--rule); font-size: 74px; font-weight: 900; line-height: 1.08; letter-spacing: var(--tracking) }
 .scattered span { display: block }
@@ -66,7 +69,7 @@ img { display: block; width: 100%; height: auto }
 .after .label { left: auto; right: 0; background: var(--orange) }
 .after img { height: 390px; object-fit: cover }
 
-.service { padding-block: 44px 38px; background: var(--pale); border-top: var(--rule) }
+.service { padding-block: 0 38px }
 .service h2 { margin-bottom: 24px; font-size: 94px }
 .service ul { list-style: none; margin-top: 28px; padding: 0; border-top: var(--rule) }
 .service li { padding-block: 10px; border-bottom: var(--rule); font-size: 37px; line-height: 1.34 }
@@ -78,47 +81,29 @@ img { display: block; width: 100%; height: auto }
 .terms .cost { display: block; padding-block: 10px 22px }
 .cost strong { display: block; width: max-content; font-size: 330px; line-height: .86; font-weight: 900; letter-spacing: -.075em }
 
-.works { counter-reset: project; background: var(--pale) }
-.works header { padding: 36px var(--edge) 28px; background: var(--orange) }
-.works header h2 { color: var(--cream); font-size: 92px }
-.works header p { margin-top: 12px; font-weight: 750 }
-.project {
-  --caption-size: 80px;
-  position: relative;
-  isolation: isolate;
-  counter-increment: project;
-  padding: 28px var(--edge) 24px;
-  border-top: var(--rule);
-  background: var(--paper);
+.works { background: var(--pale); padding: 56px var(--edge) 60px }
+.works header { margin-bottom: 36px }
+.works header h2 { font-size: 60px }
+.works header p { margin-top: 16px; font-size: 34px; font-weight: 500 }
+.project + .project { margin-top: 36px }
+.project img { aspect-ratio: 16 / 10; object-fit: cover; object-position: var(--crop, center) }
+.project figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid #82796d;
+  font: 550 36px/1.25 Suit, sans-serif;
+  letter-spacing: -.025em;
 }
-.project::before {
-  content: counter(project, decimal-leading-zero);
-  position: absolute;
-  z-index: 1;
-  bottom: -5px;
-  left: 76px;
-  font: 900 200px/.92 Suit, sans-serif;
-  letter-spacing: -.10em;
-  color: var(--ink);
-  -webkit-text-stroke: 2px var(--paper);
-  paint-order: stroke fill;
-  transform: scaleX(.82);
-  transform-origin: left;
-}
-.project img { width: var(--window-width); height: var(--window-height); margin-left: auto; object-fit: cover; object-position: var(--crop) }
-.project figcaption { position: relative; width: fit-content; min-height: 120px; padding-top: 12px; margin-left: auto; font-size: var(--caption-size); font-weight: 900; line-height: 1.02; letter-spacing: var(--tracking) }
-.project:nth-of-type(even) { background: var(--pale) }
-.project:nth-of-type(even)::before { left: auto; right: 76px; transform-origin: right }
-.project:nth-of-type(even) img { margin-inline: 0 auto }
-.project:nth-of-type(even) figcaption { margin-left: 0 }
-.project--restaurant { --window-width: 672px; --window-height: 350px; --crop: 50% 49% }
-.project:nth-of-type(2) { --window-width: 616px; --window-height: 320px; --crop: 50% 54%; --caption-size: 87px }
-.project:nth-of-type(3) { --window-width: 686px; --window-height: 414px; --crop: 50% 45%; background: var(--orange) }
-.project:nth-of-type(3)::before { -webkit-text-stroke-color: var(--orange) }
-.project:nth-of-type(3) figcaption { color: var(--cream) }
-.project--refrigeration { --window-width: 648px; --window-height: 328px; --crop: 63% 56%; --caption-size: 68px }
-.project--tattoo { --window-width: 632px; --window-height: 340px; --crop: 60% 51%; --caption-size: 96px }
-.project:nth-of-type(6) { --window-width: 680px; --window-height: 364px; --crop: 50% 48%; --caption-size: 74px }
+.project .number { font-size: 28px; font-weight: 350; font-variant-numeric: tabular-nums }
+.project--restaurant { --crop: 15% 50% }
+.project--cake { --crop: 58% 50% }
+.project--hair { --crop: 50% 45% }
+.project--refrigeration { --crop: 58% 50% }
+.project--tattoo { --crop: 12% 50% }
+.project--travel { --crop: 12% 50% }
+.works .render-gap { height: 36px }
 
 .contact { padding-bottom: 24px; border-top: var(--rule); background: var(--orange) }
 .contact .closing { padding: 28px var(--edge) 18px; font-weight: 750 }
@@ -131,15 +116,11 @@ img { display: block; width: 100%; height: auto }
 .contact-grid p { font-size: 34px; line-height: 1.31; font-weight: 800 }
 .contact-line { display: block; white-space: nowrap; font-size: 39px }
 .qr { padding: 8px; background: #fff; width: 150px; image-rendering: crisp-edges }
-.contact-strip { padding-inline: var(--edge); border-top: var(--rule); background: var(--orange) }
-.contact-strip .contact-grid { grid-template-columns: 1fr 96px 150px }
-.contact-strip .logo { width: 100% }
 .contact .logo { width: 96px; margin: 0 var(--edge) 0 auto }
 </style>
 </head>
 <body>
 <main>
-<div class="ad-part">
   <header class="hero">
     <img class="logo" src="img/logo-ink.svg" alt="Pause Studio">
     <h1><span>홈페이지</span> <span>만들고</span> <span>후회하셨죠?</span></h1>
@@ -169,32 +150,7 @@ img { display: block; width: 100%; height: auto }
     <p class="scattered"><span>예약은 전화로,</span> <span>주문은 카톡으로,</span> <span>정리는 엑셀로.</span></p>
     <p>홈페이지가 일을 덜어 주는 게<br>아니라, 그냥 간판으로만<br>있는 겁니다.</p>
   </section>
-  <footer class="contact-strip">
-    <div class="contact-grid">
-      <p>카카오톡 ID: cosmic0809<br>전화·문자: 020 488 7198</p>
-      <img class="logo" src="img/logo-ink.svg" alt="Pause Studio">
-      <img class="qr" src="img/kakao-qr.png" alt="카카오톡 QR 코드">
-    </div>
-  </footer>
-</div>
-<div class="ad-part">
-  <section class="video">
-    <header class="inset">
-      <h2>평범한 사진 한 장이<br>광고영상이 됩니다</h2>
-      <p class="intro">AI 광고영상도 함께 만듭니다.</p>
-      <p class="description">제품 촬영 없이 사진 한 장으로<br>브랜드에 맞는 영상을 만듭니다.</p>
-    </header>
-    <article class="pair">
-      <h3>SOOM <span>세럼</span></h3>
-      <figure class="before"><img src="img/soom-before.jpg" alt="SOOM 세럼 제품 사진"><figcaption class="label">BEFORE</figcaption></figure>
-      <figure class="after"><img src="img/soom-poster.jpg" alt="SOOM 세럼 광고영상 장면"><figcaption class="label">AFTER · AI VIDEO</figcaption></figure>
-    </article>
-    <article class="pair">
-      <h3>Pause Glow <span>크림</span></h3>
-      <figure class="before"><img src="img/glow-before.jpg" alt="Pause Glow 크림 제품 사진"><figcaption class="label">BEFORE</figcaption></figure>
-      <figure class="after"><img src="img/glow-poster.jpg" alt="Pause Glow 크림 광고영상 장면"><figcaption class="label">AFTER · AI VIDEO</figcaption></figure>
-    </article>
-  </section>
+  <div class="render-gap" aria-hidden="true"><span class="render-cut"></span></div>
   <section class="service paper inset">
     <h2>저희는 템플릿을<br>쓰지 않습니다.</h2>
     <p>대표님 가게가 일하는 방식을<br>먼저 듣고, 거기에 맞춰 디자인과<br>기능을 만듭니다.</p>
@@ -214,23 +170,50 @@ img { display: block; width: 100%; height: auto }
       <li>대표님이 직접 고칠 수 있는 관리자 기능</li>
     </ul>
   </section>
-  <footer class="contact-strip">
-    <div class="contact-grid">
-      <p>카카오톡 ID: cosmic0809<br>전화·문자: 020 488 7198</p>
-      <img class="logo" src="img/logo-ink.svg" alt="Pause Studio">
-      <img class="qr" src="img/kakao-qr.png" alt="카카오톡 QR 코드">
-    </div>
-  </footer>
-</div>
-<div class="ad-part">
   <section class="works">
     <header><h2>실제 제작 사례</h2><p>다양한 업종의 제작 사례는<br>아래에서 보세요.</p></header>
-    <figure class="project project--restaurant"><img src="img/ref03-1920.jpg" alt="한식당 제작 화면"><figcaption>한식당</figcaption></figure>
-    <figure class="project"><img src="img/ref02-1920.jpg" alt="케이크 제작 화면"><figcaption>케이크</figcaption></figure>
-    <figure class="project"><img src="img/ref08-1920.jpg" alt="헤어 살롱 제작 화면"><figcaption>헤어 살롱</figcaption></figure>
-    <figure class="project project--refrigeration"><img src="img/chillenq-1920.jpg" alt="냉장·냉동 설비 제작 화면"><figcaption>냉장·냉동 설비</figcaption></figure>
-    <figure class="project project--tattoo"><img src="img/unframe-1920.jpg" alt="타투 제작 화면"><figcaption>타투</figcaption></figure>
-    <figure class="project"><img src="img/ref01-1920.jpg" alt="여행·유학원 제작 화면"><figcaption>여행·유학원</figcaption></figure>
+    <figure class="project project--restaurant">
+      <img src="img/ref03-1920.jpg" alt="한식 다이닝 제작 화면">
+      <figcaption><span class="number">01</span> 한식 다이닝</figcaption>
+    </figure>
+    <figure class="project project--cake">
+      <img src="img/ref02-1920.jpg" alt="홈메이드 케이크 제작 화면">
+      <figcaption><span class="number">02</span> 홈메이드 케이크</figcaption>
+    </figure>
+    <figure class="project project--hair">
+      <img src="img/ref08-1920.jpg" alt="헤어 살롱 제작 화면">
+      <figcaption><span class="number">03</span> 헤어 살롱</figcaption>
+    </figure>
+    <figure class="project project--refrigeration">
+      <img src="img/chillenq-1920.jpg" alt="냉장·냉동 설비 제작 화면">
+      <figcaption><span class="number">04</span> 냉장·냉동 설비</figcaption>
+    </figure>
+    <div class="render-gap" aria-hidden="true"><span class="render-cut"></span></div>
+    <figure class="project project--tattoo">
+      <img src="img/unframe-1920.jpg" alt="타투 스튜디오 제작 화면">
+      <figcaption><span class="number">05</span> 타투 스튜디오</figcaption>
+    </figure>
+    <figure class="project project--travel">
+      <img src="img/ref01-1920.jpg" alt="여행·유학원 제작 화면">
+      <figcaption><span class="number">06</span> 여행·유학원</figcaption>
+    </figure>
+  </section>
+  <section class="video">
+    <header class="inset">
+      <h2>평범한 사진 한 장이<br>광고영상이 됩니다</h2>
+      <p class="intro">AI 광고영상도 함께 만듭니다.</p>
+      <p class="description">제품 촬영 없이 사진 한 장으로<br>브랜드에 맞는 영상을 만듭니다.</p>
+    </header>
+    <article class="pair">
+      <h3>SOOM <span>세럼</span></h3>
+      <figure class="before"><img src="img/soom-before.jpg" alt="SOOM 세럼 제품 사진"><figcaption class="label">BEFORE</figcaption></figure>
+      <figure class="after"><img src="img/soom-poster.jpg" alt="SOOM 세럼 광고영상 장면"><figcaption class="label">AFTER · AI VIDEO</figcaption></figure>
+    </article>
+    <article class="pair">
+      <h3>Pause Glow <span>크림</span></h3>
+      <figure class="before"><img src="img/glow-before.jpg" alt="Pause Glow 크림 제품 사진"><figcaption class="label">BEFORE</figcaption></figure>
+      <figure class="after"><img src="img/glow-poster.jpg" alt="Pause Glow 크림 광고영상 장면"><figcaption class="label">AFTER · AI VIDEO</figcaption></figure>
+    </article>
   </section>
   <footer class="contact">
     <p class="closing"><span class="open-quote">“</span>그건 안 돼요<span class="close-quote">”</span> 들으셨던 기능,<br>지금 카톡으로 보내 주세요.</p>
@@ -242,7 +225,6 @@ img { display: block; width: 100%; height: auto }
     </div>
     <img class="logo" src="img/logo-ink.svg" alt="Pause Studio">
   </footer>
-</div>
 </main>
 <script>
   if (location.search === '?measure') {
@@ -264,10 +246,10 @@ img { display: block; width: 100%; height: auto }
       }
       const overflow = outsideElements || outsideText;
       const missing = [...document.images].filter(img => !img.naturalWidth).length;
-      const sections = [...main.children].map(element =>
+      const cuts = [...main.querySelectorAll('.render-cut')].map(element =>
         Math.round(element.getBoundingClientRect().top));
       document.body.dataset.render = [Math.ceil(main.getBoundingClientRect().height),
-        Number(overflow), missing, ...sections].join(',');
+        Number(overflow), missing, ...cuts].join(',');
     });
   }
 </script>

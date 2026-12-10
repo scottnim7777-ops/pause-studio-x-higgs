@@ -11,6 +11,24 @@
         ],
         "createdAt": "2026-12-07T22:03:16.971Z",
         "reason": "Claude: .pr small currency-prefix/suffix text renders from a 34px+ clamp floor at .42em (~14px+), well above the 11px floor; smaller currency-prefix typography matches the same pattern used sitewide (currencySymbol in ko.ts/en.ts), not a legibility bug"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "drafts/v39/ad.html"
+        ],
+        "createdAt": "2026-12-10T00:20:48.179Z",
+        "reason": "Claude: render checked; hero em is font:normal Korean serif (no italic exists), .inset paper blocks have ~56px side padding in the 750px render"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "drafts/v39/ad.html"
+        ],
+        "createdAt": "2026-12-10T00:20:48.339Z",
+        "reason": "Claude: render checked; hero em is font:normal Korean serif (no italic exists), .inset paper blocks have ~56px side padding in the 750px render"
       }
     ]
   }

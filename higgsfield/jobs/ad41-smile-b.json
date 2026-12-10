@@ -1,0 +1,48 @@
+{
+  "label": "ad41-smile-b",
+  "endpoint": "higgsfield-ai/soul/cinema",
+  "input": {
+    "aspect_ratio": "3:4",
+    "resolution": "1080p",
+    "enhance_prompt": false,
+    "prompt": "3:4 portrait. Bright natural-light photograph of a cheerful Korean man in his 50s, restaurant owner in a clean apron, smiling while looking at a phone in his hand, relaxed, restaurant interior softly blurred behind, warm daylight, real documentary photography, natural skin, no text, no logos, no watermark."
+  },
+  "note": "ad v40 owner photo",
+  "submitted_at": "2026-12-10T07:10:54.706Z",
+  "status": "completed",
+  "history": [
+    {
+      "at": "2026-12-10T07:10:58.341Z",
+      "status": "queued"
+    },
+    {
+      "at": "2026-12-10T07:12:10.481Z",
+      "status": "completed"
+    }
+  ],
+  "request_id": "01a25eca-7080-74ae-a367-b2a035cce057",
+  "status_url": "https://api.higgsfield.ai/requests/01a25eca-7080-74ae-a367-b2a035cce057/status",
+  "cancel_url": "https://api.higgsfield.ai/requests/01a25eca-7080-74ae-a367-b2a035cce057/cancel",
+  "response": {
+    "status": "completed",
+    "request_id": "01a25eca-7080-74ae-a367-b2a035cce057",
+    "status_url": "https://api.higgsfield.ai/requests/01a25eca-7080-74ae-a367-b2a035cce057/status",
+    "cancel_url": "https://api.higgsfield.ai/requests/01a25eca-7080-74ae-a367-b2a035cce057/cancel",
+    "expires_at": "2026-12-17T07:11:24.758770+00:00",
+    "images": [
+      {
+        "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a25eca-7080-74ae-a367-b2a035cce057/143afcce-0a9c-46bf-a616-675a43e36d95.png"
+      }
+    ]
+  },
+  "checked_at": "2026-12-10T07:12:10.479Z",
+  "files": [
+    {
+      "file": "higgsfield\\raw\\ad41-smile-b\\ad41-smile-b_01.png",
+      "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a25eca-7080-74ae-a367-b2a035cce057/143afcce-0a9c-46bf-a616-675a43e36d95.png",
+      "bytes": 3750572,
+      "sha256": "e6690160623a69e468e0e812000490e1bff0650e1d29aa74734e56a4ce5fd4f1"
+    }
+  ],
+  "downloaded_at": "2026-12-10T07:12:15.797Z"
+}

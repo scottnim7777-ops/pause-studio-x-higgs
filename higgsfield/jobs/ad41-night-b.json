@@ -1,0 +1,48 @@
+{
+  "label": "ad41-night-b",
+  "endpoint": "higgsfield-ai/soul/cinema",
+  "input": {
+    "aspect_ratio": "3:4",
+    "resolution": "1080p",
+    "enhance_prompt": false,
+    "prompt": "3:4 portrait. Close editorial photograph of a weary Korean woman in her 40s, cafe owner, at night in her closed cafe, resting her chin on her hand and staring at a laptop with a disappointed expression, soft cool screen glow on her face mixed with warm lamp light, dark background, shallow depth of field, real photography, natural skin, no text, no logos, no watermark."
+  },
+  "note": "ad v40 owner photo",
+  "submitted_at": "2026-12-10T07:10:48.346Z",
+  "status": "completed",
+  "history": [
+    {
+      "at": "2026-12-10T07:10:49.081Z",
+      "status": "queued"
+    },
+    {
+      "at": "2026-12-10T07:11:29.141Z",
+      "status": "completed"
+    }
+  ],
+  "request_id": "01a25eca-57f6-7ff9-ae92-1dad7f50b50d",
+  "status_url": "https://api.higgsfield.ai/requests/01a25eca-57f6-7ff9-ae92-1dad7f50b50d/status",
+  "cancel_url": "https://api.higgsfield.ai/requests/01a25eca-57f6-7ff9-ae92-1dad7f50b50d/cancel",
+  "response": {
+    "status": "completed",
+    "request_id": "01a25eca-57f6-7ff9-ae92-1dad7f50b50d",
+    "status_url": "https://api.higgsfield.ai/requests/01a25eca-57f6-7ff9-ae92-1dad7f50b50d/status",
+    "cancel_url": "https://api.higgsfield.ai/requests/01a25eca-57f6-7ff9-ae92-1dad7f50b50d/cancel",
+    "expires_at": "2026-12-17T07:11:04.968995+00:00",
+    "images": [
+      {
+        "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a25eca-57f6-7ff9-ae92-1dad7f50b50d/9a50d077-3384-4b1b-a09f-0d5f3ae65e9c.png"
+      }
+    ]
+  },
+  "checked_at": "2026-12-10T07:11:29.140Z",
+  "files": [
+    {
+      "file": "higgsfield\\raw\\ad41-night-b\\ad41-night-b_01.png",
+      "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a25eca-57f6-7ff9-ae92-1dad7f50b50d/9a50d077-3384-4b1b-a09f-0d5f3ae65e9c.png",
+      "bytes": 4613299,
+      "sha256": "c5be37d81f7e4c2f4af909cac7a6f19e0f13abd534a7493e33980391db244b0a"
+    }
+  ],
+  "downloaded_at": "2026-12-10T07:11:35.177Z"
+}

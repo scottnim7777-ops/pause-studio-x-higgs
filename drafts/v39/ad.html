@@ -5,121 +5,142 @@
 <meta name="viewport" content="width=750">
 <title>Pause Studio 광고</title>
 <style>
-@font-face { font-family: Suit; src: url('../fonts/SUIT-Variable.woff2'); font-weight: 100 900 }
-@font-face { font-family: Maru; src: url('../fonts/MaruBuri-Regular.woff2') }
+@font-face {
+  font-family: Hahmlet;
+  src: url('../fonts/Hahmlet-VF.ttf') format('truetype');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: Plex;
+  src: url('../fonts/IBMPlexSansKR-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: Instrument;
+  src: url('../fonts/InstrumentSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
 
 :root {
-  --ink: #0C0C0B;
-  --cream: #FCEED8;
-  --orange: #E9552C;
-  --paper: #EFE8DC;
-  --pale: #FAF4E9;
+  --linen: #E9E4D9;
+  --green: #16231E;
+  --ink: #141412;
+  --cream: #F1E9DA;
+  --accent: #E9552C;
   --edge: 28px;
-  --rule: 8px solid var(--ink);
-  --tracking: -.035em;
+  --rule: 1px solid #14141255;
+  --light-rule: 1px solid #F1E9DA55;
 }
 * { box-sizing: border-box }
-body { margin: 0; width: 750px; background: var(--paper); color: var(--ink); font: 500 36px/1.48 Suit, sans-serif; word-break: keep-all }
+body { margin: 0; width: 750px; background: var(--linen); color: var(--ink); font: 400 34px/1.48 Plex, sans-serif; word-break: keep-all }
 main { width: 750px; overflow-x: clip }
 h1, h2, h3, p, figure, blockquote, ul { margin: 0 }
-h2 { font-size: 76px; font-weight: 900; line-height: 1.04; letter-spacing: var(--tracking) }
+h1, h2, .reply, .cost strong { font-family: Hahmlet, serif; font-weight: 350; letter-spacing: -.025em }
+h2 { font-size: 60px; line-height: 1.2 }
 img { display: block; width: 100%; height: auto }
-.logo { width: 132px }
 .inset { padding-inline: var(--edge) }
 
-.hero .logo { width: 336px }
-.hero { padding: 28px var(--edge) 36px; background: var(--pale) }
-.hero h1 { margin-top: 32px; padding-top: 20px; border-top: var(--rule); font-weight: 900; line-height: .97; letter-spacing: var(--tracking) }
-.hero h1 span { display: block; white-space: nowrap; width: max-content; transform-origin: left }
-.hero h1 span:nth-child(1) { font-size: 191px }
-.hero h1 span:nth-child(2) { font-size: 215px; transform: scaleX(1.16) }
-.hero h1 span:nth-child(3) { font-size: 143px }
+.hero { padding: 42px var(--edge) 92px }
+.hero .logo { width: 336px; filter: url(#logo-ink) }
+.hero h1 { margin-top: 68px; padding-top: 30px; border-top: var(--rule); line-height: 1.05 }
+.hero h1 span { display: block; width: max-content; white-space: nowrap }
+.hero h1 span:nth-child(1) { font-size: 166px }
+.hero h1 span:nth-child(2) { font-size: 155px; margin-left: auto }
+.hero h1 span:nth-child(3) { font-size: 132px }
 
-.dialogue { padding-block: 36px 48px; background: var(--orange); border-top: var(--rule) }
-.exchange + .exchange { margin-top: 32px; padding-top: 24px; border-top: var(--rule) }
-.question { width: fit-content; padding: 8px 16px; background: var(--pale); font-size: 34px; font-weight: 750; line-height: 1.27 }
-.reply { margin-top: 14px; color: var(--cream); font-size: 95px; font-weight: 900; line-height: .99; letter-spacing: var(--tracking) }
+.dialogue, .contact { background: var(--green); color: var(--cream) }
+.dialogue { padding-block: 85px 99px }
+.exchange + .exchange { margin-top: 43px; padding-top: 31px; border-top: var(--light-rule) }
+.question { font-size: 34px; line-height: 1.35 }
+.reply { margin-top: 15px; font-size: 96px; line-height: 1.12 }
 .reply .fit-line { display: block }
-.reply .open-quote, .reply .close-quote { font-size: .56em; vertical-align: .45em }
-.exchange:nth-child(2) .reply, .exchange:nth-child(3) .reply { font-size: 91px }
+.reply .open-quote, .reply .close-quote { font-size: .54em; vertical-align: .52em }
+.exchange:nth-child(2) .reply { margin-left: 108px; font-size: 108px }
+.exchange:nth-child(3) .reply { margin-left: 52px; font-size: 92px }
 
-.thought { padding-block: 60px; background: var(--pale); border-block: var(--rule); font: 400 42px/1.46 Maru, serif; letter-spacing: -.025em }
-.thought p:last-child { padding-top: 22px; margin-top: 22px; border-top: var(--rule); font-size: 51px }
+.thought { padding-block: 260px; padding-left: 130px; line-height: 1.56 }
+.thought p:last-child { margin-top: 22px }
 .thought p:last-child .fit-line { display: block }
-.problem { padding-block: 52px 0 }
+.problem { padding-block: 0 112px }
+.problem h2 { font-size: 62px }
+.scattered { margin-block: 36px; padding-block: 22px; border-block: var(--rule); font-size: 38px }
+.scattered span { display: block }
+.scattered span:nth-child(2) { margin-left: 80px }
+.scattered span:nth-child(3) { margin-left: 160px }
+.problem > p:last-child { margin-left: 160px }
 .render-gap { position: relative; height: 80px }
 .render-cut { position: absolute; top: 50% }
-.problem h2 { font-size: 108px }
-.scattered { margin-block: 32px; padding-block: 18px; border-block: var(--rule); font-size: 74px; font-weight: 900; line-height: 1.08; letter-spacing: var(--tracking) }
-.scattered span { display: block }
-.scattered span:nth-child(2) { margin-left: 58px }
-.scattered span:nth-child(3) { margin-left: 116px }
 
-.video { padding-bottom: 28px }
-.video header { padding-block: 44px 36px; border-bottom: var(--rule); background: var(--pale) }
-.video .intro { margin-top: 20px; font-weight: 800 }
-.pair { position: relative; margin-inline: var(--edge); padding-block: 24px; isolation: isolate }
-.pair + .pair { border-top: var(--rule) }
-.pair h3 { position: absolute; left: 0; top: 24px; width: 272px; border-top: var(--rule); padding-top: 12px; font-size: 39px; line-height: 1; font-weight: 900; letter-spacing: var(--tracking) }
-.pair h3 span { display: block; font-size: 28px; margin-top: 8px }
-.pair figure { position: relative }
-.before { width: 392px; margin: 0 0 14px auto }
-.before img { height: 294px; object-fit: contain }
-.label { position: absolute; bottom: 0; left: 0; padding: 8px 14px; background: var(--paper); color: var(--ink); font-size: 26px; line-height: 1; font-weight: 900; letter-spacing: .025em }
-.after .label { left: auto; right: 0; background: var(--orange) }
-.after img { height: 390px; object-fit: cover }
+.service { padding-block: 112px 150px }
+.service h2 { margin-bottom: 29px }
+.service > p { margin-left: 96px }
+.service ul { list-style: none; margin-top: 36px; padding: 0; border-top: var(--rule) }
+.service li { padding-block: 12px; border-bottom: var(--rule); line-height: 1.38 }
+.service .note { margin: 17px 0 0 }
+.terms { padding-block: 0 130px }
+.terms h2 { font-size: 54px }
+.terms ul { list-style: none; margin-top: 29px; padding: 0 }
+.terms li { display: flex; justify-content: space-between; align-items: baseline; border-bottom: var(--rule); padding-block: 10px }
+.terms .cost { display: block; padding-block: 12px 16px }
+.cost span { display: block; width: fit-content; border-top: 1px solid var(--accent); padding-top: 14px; font-size: 26px; letter-spacing: .08em }
+.cost strong { display: block; width: max-content; margin: 0 auto; font: 400 352px/.95 Instrument, serif }
 
-.service { padding-block: 0 38px }
-.service h2 { margin-bottom: 24px; font-size: 94px }
-.service ul { list-style: none; margin-top: 28px; padding: 0; border-top: var(--rule) }
-.service li { padding-block: 10px; border-bottom: var(--rule); font-size: 37px; line-height: 1.34 }
-.service .note { margin-top: 16px; font-size: 34px }
-.terms { padding-block: 40px; background: var(--orange); border-top: var(--rule) }
-.terms h2, .cost strong { color: var(--cream) }
-.terms ul { list-style: none; margin-top: 20px; padding: 0 }
-.terms li { display: flex; justify-content: space-between; align-items: baseline; border-bottom: var(--rule); padding-block: 10px; font-size: 34px; font-weight: 750 }
-.terms .cost { display: block; padding-block: 10px 22px }
-.cost strong { display: block; width: max-content; font-size: 330px; line-height: .86; font-weight: 900; letter-spacing: -.075em }
-
-.works { background: var(--pale); padding: 56px var(--edge) 60px }
-.works header { margin-bottom: 36px }
-.works header h2 { font-size: 60px }
-.works header p { margin-top: 16px; font-size: 34px; font-weight: 500 }
-.project + .project { margin-top: 36px }
+.works { padding: 20px var(--edge) 58px }
+.works header { margin: 0 0 44px 96px }
+.works header p { margin-top: 13px }
+.project + .project { margin-top: 29px }
 .project img { aspect-ratio: 16 / 10; object-fit: cover; object-position: var(--crop, center) }
-.project figcaption {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  padding-block: 12px;
-  border-bottom: 1px solid #82796d;
-  font: 550 36px/1.25 Suit, sans-serif;
-  letter-spacing: -.025em;
-}
-.project .number { font-size: 28px; font-weight: 350; font-variant-numeric: tabular-nums }
+.project figcaption { display: flex; align-items: baseline; gap: 22px; padding-block: 11px; border-bottom: var(--rule); font-size: 28px; line-height: 1.25 }
+.project .number { font-size: 26px; letter-spacing: .09em; font-variant-numeric: tabular-nums }
 .project--restaurant { --crop: 15% 50% }
 .project--cake { --crop: 58% 50% }
 .project--hair { --crop: 50% 45% }
 .project--refrigeration { --crop: 58% 50% }
 .project--tattoo { --crop: 12% 50% }
 .project--travel { --crop: 12% 50% }
-.works .render-gap { height: 36px }
+.works .render-gap { height: 48px }
 
-.contact { padding-bottom: 24px; border-top: var(--rule); background: var(--orange) }
-.contact .closing { padding: 28px var(--edge) 18px; font-weight: 750 }
-.contact h2 { padding-inline: var(--edge); color: var(--cream); font-size: 124px; line-height: .99 }
-.contact h2 span { display: block }
-.contact h2 span:first-child { font-size: 146px }
-.sig { display: block; width: 208px; margin: 12px var(--edge) 20px auto }
-.contact-grid { padding-block: 16px; display: grid; grid-template-columns: 1fr 150px; gap: 16px; align-items: center }
-.contact .contact-grid { margin-inline: var(--edge); border-top: var(--rule) }
-.contact-grid p { font-size: 34px; line-height: 1.31; font-weight: 800 }
-.contact-line { display: block; white-space: nowrap; font-size: 39px }
+.video header { padding-block: 96px 58px }
+.video h2 { font-size: 54px }
+.video .intro { margin-top: 19px }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; row-gap: 16px }
+.pair + .pair { padding-top: 34px }
+.pair h3 { margin: 0 0 8px var(--edge); padding-top: 12px; width: fit-content; border-top: var(--rule); font: 400 34px/1.22 Plex, sans-serif; letter-spacing: .02em }
+.pair h3 span { display: block; margin-top: 8px; font-size: 26px }
+.before { width: 218px; margin-right: var(--edge) }
+.before img { height: 140px; object-fit: contain; object-position: right center }
+.label { padding-top: 7px; font-size: 26px; line-height: 1.15; letter-spacing: .09em }
+.before .label { text-align: right }
+.after { grid-column: 1 / -1 }
+.after img { height: 700px; object-fit: cover }
+.pair:first-of-type .after img { object-position: 46% center }
+.after .label { padding: 11px var(--edge) 0 }
+.video { padding-bottom: 39px }
+
+.contact { padding: 41px var(--edge) 26px }
+.contact h2 { margin-top: 23px; font-size: 140px; line-height: 1.01 }
+.contact h2 span { display: block; width: max-content }
+.contact h2 span:first-child { font-size: 112px }
+.sig { display: block; width: 172px; margin: 6px 0 18px auto }
+.contact-grid { padding-block: 18px; display: grid; grid-template-columns: 1fr 150px; gap: 16px; align-items: center; border-top: var(--light-rule) }
+.contact-grid p { font-size: 34px; line-height: 1.31 }
+.contact-line { display: block; white-space: nowrap }
 .qr { padding: 8px; background: #fff; width: 150px; image-rendering: crisp-edges }
-.contact .logo { width: 96px; margin: 0 var(--edge) 0 auto }
+.contact .logo { width: 160px; margin-left: auto; filter: url(#logo-cream) }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <filter id="logo-ink">
+    <feFlood flood-color="#141412"/>
+    <feComposite in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="logo-cream">
+    <feFlood flood-color="#F1E9DA"/>
+    <feComposite in2="SourceAlpha" operator="in"/>
+  </filter>
+</svg>
 <main>
   <header class="hero">
     <img class="logo" src="img/logo-ink.svg" alt="Pause Studio">
@@ -246,10 +267,11 @@ img { display: block; width: 100%; height: auto }
       }
       const overflow = outsideElements || outsideText;
       const missing = [...document.images].filter(img => !img.naturalWidth).length;
+      const missingFonts = [...document.fonts].filter(font => font.status !== 'loaded').length;
       const cuts = [...main.querySelectorAll('.render-cut')].map(element =>
         Math.round(element.getBoundingClientRect().top));
       document.body.dataset.render = [Math.ceil(main.getBoundingClientRect().height),
-        Number(overflow), missing, ...cuts].join(',');
+        Number(overflow), missing, missingFonts, ...cuts].join(',');
     });
   }
 </script>

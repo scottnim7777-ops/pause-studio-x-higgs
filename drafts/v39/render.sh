@@ -32,9 +32,9 @@ with TemporaryDirectory(prefix=".render-", dir=here) as temp:
         return subprocess.run([*common, *args], capture_output=True, check=True, timeout=18)
 
     def dimensions(report):
-        height, overflow, missing, *cuts = map(int, report.split(","))
-        if overflow or missing:
-            raise SystemExit(f"Layout check failed. Overflow: {overflow}, missing images: {missing}")
+        height, overflow, missing, missing_fonts, *cuts = map(int, report.split(","))
+        if overflow or missing or missing_fonts:
+            raise SystemExit(f"Layout check failed. Overflow: {overflow}, missing images: {missing}, missing fonts: {missing_fonts}")
         return height, cuts
 
     def capture_in_ego():
@@ -52,8 +52,8 @@ const report = await page.evaluate(async () => {
   await document.fonts.ready;
   return document.body.dataset.render;
 });
-const [height, overflow, missing] = report.split(",").map(Number);
-if (overflow || missing) throw Error(report);
+const [height, overflow, missing, missingFonts] = report.split(",").map(Number);
+if (overflow || missing || missingFonts) throw Error(report);
 for (let y = 0; y < height; y += 880) {
   const {data} = await page.cdp("Page.captureScreenshot", {
     format:"png", captureBeyondViewport:true, fromSurface:true,
@@ -135,6 +135,12 @@ console.log("PAUSE_RENDER " + task.spaceId + " " + report);
         if any(low != high for low, high in band.getextrema()):
             raise SystemExit(f"Exported JPEGs do not match across cut at {cut}px.")
     combined.save(directory / "pause-ad-all.jpg", quality=95, subsampling=0, optimize=True)
+
+    if "--review" in sys.argv:
+        with Image.open(directory / "pause-ad-all.jpg") as full:
+            full.resize((300, round(height * 300 / 750)), Image.Resampling.LANCZOS).save(
+                here / ".review-300.jpg", quality=93, subsampling=0
+            )
 
     output_dir.mkdir(exist_ok=True)
     for output in directory.glob("pause-ad-*.jpg"):

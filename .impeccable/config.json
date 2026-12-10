@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-12-10T00:20:48.339Z",
         "reason": "Claude: render checked; hero em is font:normal Korean serif (no italic exists), .inset paper blocks have ~56px side padding in the 750px render"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "drafts/v41/ad.html"
+        ],
+        "createdAt": "2026-12-10T07:43:18.371Z",
+        "reason": "Claude: .ai section keeps text in .pad with 40px side inset; only the AFTER product photos are intentionally full-bleed to the black edge"
       }
     ]
   }

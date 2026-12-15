@@ -1,0 +1,1 @@
+drafts/v39/BRIEF.md 를 읽고 그대로 수행해. 먼저 drafts/v39/refs/ 의 레퍼런스 3장을 보고, drafts/v39/copy.txt 카피를 사용해 drafts/v39/ad.html 과 drafts/v39/render.sh 를 만들고 렌더해서 결과 이미지를 직접 눈으로 확인하며 2~3회 다듬어. 파일은 drafts/v39 안에서만 만들고 수정해. 끝나면 BRIEF.md 맨 아래 '최종 보고' 3줄만 출력.

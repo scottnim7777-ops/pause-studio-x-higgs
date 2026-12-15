@@ -1,0 +1,52 @@
+{
+  "label": "ad41-smile-a",
+  "endpoint": "higgsfield-ai/soul/cinema",
+  "input": {
+    "aspect_ratio": "3:4",
+    "resolution": "1080p",
+    "enhance_prompt": false,
+    "prompt": "3:4 portrait. Warm bright morning photograph of a happy Korean woman in her 40s, small shop owner, standing behind her shop counter smiling at her smartphone, relaxed confident expression, soft natural window light, clean wooden counter, shallow depth of field, real documentary photography, natural skin texture, no text, no logos, no watermark."
+  },
+  "note": "ad v40 owner photo",
+  "submitted_at": "2026-12-10T07:10:50.200Z",
+  "status": "completed",
+  "history": [
+    {
+      "at": "2026-12-10T07:10:50.989Z",
+      "status": "queued"
+    },
+    {
+      "at": "2026-12-10T07:11:36.980Z",
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-10T07:11:55.698Z",
+      "status": "completed"
+    }
+  ],
+  "request_id": "01a25eca-5f8b-7d40-8536-c555b160cbd6",
+  "status_url": "https://api.higgsfield.ai/requests/01a25eca-5f8b-7d40-8536-c555b160cbd6/status",
+  "cancel_url": "https://api.higgsfield.ai/requests/01a25eca-5f8b-7d40-8536-c555b160cbd6/cancel",
+  "response": {
+    "status": "completed",
+    "request_id": "01a25eca-5f8b-7d40-8536-c555b160cbd6",
+    "status_url": "https://api.higgsfield.ai/requests/01a25eca-5f8b-7d40-8536-c555b160cbd6/status",
+    "cancel_url": "https://api.higgsfield.ai/requests/01a25eca-5f8b-7d40-8536-c555b160cbd6/cancel",
+    "expires_at": "2026-12-17T07:11:47.382579+00:00",
+    "images": [
+      {
+        "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a25eca-5f8b-7d40-8536-c555b160cbd6/974b9580-b3a0-4e3d-8087-9cc22d3833fa.png"
+      }
+    ]
+  },
+  "checked_at": "2026-12-10T07:11:55.698Z",
+  "files": [
+    {
+      "file": "higgsfield\\raw\\ad41-smile-a\\ad41-smile-a_01.png",
+      "url": "https://d3u0tzju9qaucj.cloudfront.net/36045b63-b4da-4a5d-bf09-94592268d4fc/01a25eca-5f8b-7d40-8536-c555b160cbd6/974b9580-b3a0-4e3d-8087-9cc22d3833fa.png",
+      "bytes": 3640913,
+      "sha256": "724e5254a70a68e0919c052cdbbb531d4e6944556d4ea1133121af6e25911693"
+    }
+  ],
+  "downloaded_at": "2026-12-10T07:12:08.523Z"
+}

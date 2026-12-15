@@ -53,6 +53,8 @@ export function initTrack() {
   const click = has('gclid') || has('gbraid') || has('wbraid') ? 'google' : has('fbclid') ? 'meta' : has('msclkid') ? 'microsoft' : has('ttclid') ? 'tiktok' : '';
   let ref = document.referrer;
   try { if (ref && new URL(ref).host === location.host) ref = ''; } catch { ref = ''; }
+  // 상담 문의 메일에 "어디서 왔는지"를 같이 적기 위해 이 방문의 첫 출처를 세션에 남겨 둠(src/ts/consult.ts가 읽음)
+  if (!store(sessionStorage, 'ps_src')) store(sessionStorage, 'ps_src', JSON.stringify({ ref, click, utm: q }));
   // 같은 방문 안에서 다른 페이지로 옮긴 경우 출처는 첫 페이지 것을 씀(서버도 방문의 첫 페이지 기준으로 셈)
   send('pv', {
     nv, ref, q, click, l: navigator.language, tz: Intl.DateTimeFormat().resolvedOptions().timeZone,

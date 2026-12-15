@@ -91,7 +91,7 @@ export function isNZ(ip: string | undefined | null): boolean | null {
 }
 
 /** 헤더 값의 첫 부분이 두 글자 국가 코드면 돌려줌('US,Mountain View' 같은 값도 처리). 알 수 없음(XX·ZZ·T1)은 null */
-function countryOf(value: string | string[] | undefined): string | null {
+export function countryOf(value: string | string[] | undefined): string | null {
   const v = String(Array.isArray(value) ? value[0] : value ?? '').split(',')[0].trim().toUpperCase();
   return /^[A-Z]{2}$/.test(v) && v !== 'XX' && v !== 'ZZ' ? v : null;
 }

@@ -19,7 +19,7 @@ import nodemailer from 'nodemailer';
 import path from 'node:path';
 import fs from 'node:fs';
 import { consult } from './src/content/ko';
-import { detectCurrency, geoHeaders, overrideFrom, withCurrency } from './src/geo/currency';
+import { countryOf, detectCurrency, geoHeaders, isNZ, overrideFrom, withCurrency } from './src/geo/currency';
 import { append, bump, hasStore, hashAll, hashDel, hashSet, nzDay } from './src/analytics/store';
 import { classify, isBot, parseUA } from './src/analytics/classify';
 import { report, type Ev } from './src/analytics/report';
@@ -230,6 +230,18 @@ app.post('/api/contact', (req, res, next) => {
   if (!oneLine(body.name) || !EMAIL_RE.test(oneLine(body.email, 200))) { res.status(400).json({ ok: false, code: 'invalid' }); return; }
   if (files.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) { res.status(413).json({ ok: false, code: 'too_large' }); return; }
   const m = compose(body);
+  // 이 문의가 어디서 왔는지(구글광고 등)와 어느 나라에서 왔는지를 메일 맨 위 쪽에 적음(2026-12-15 사용자: 문의 받으면 출처·미국인지 알고 싶음)
+  {
+    let srcRaw: { ref?: unknown; click?: unknown; utm?: Record<string, unknown> } = {};
+    try { srcRaw = JSON.parse(oneLine(body._src, 2000) || '{}'); } catch { /* 깨진 값은 무시 */ }
+    const utm = Object.fromEntries(Object.entries(srcRaw.utm ?? {}).map(([k, v]) => [k, oneLine(v, 80)]).filter(([, v]) => v));
+    const picked = classify({ ref: oneLine(srcRaw.ref, 300), ownHost: String(req.hostname || '').replace(/^www\./, ''), utm, click: oneLine(srcRaw.click, 12), app: '' });
+    const country = GEO.map((h) => countryOf(req.headers[h])).find((x): x is string => Boolean(x))
+      ?? (isNZ(req.ip) === true ? 'NZ' : isNZ(req.ip) === false ? '해외(국가 모름)' : '확인 불가');
+    const label = picked.ch === 'ad' ? `${picked.src} (광고)` : picked.src;
+    m.rows.unshift(['문의 출처', `${label} · ${country}`]);
+    m.text = m.text.replace(`${consult.title}\n\n`, `${consult.title}\n\n■ 문의 출처\n${label} · ${country}\n\n`);
+  }
   const id = `${new Date().toISOString().replace(/[:.]/g, '-')}-${crypto.randomBytes(3).toString('hex')}`;
   const { saved, paths } = await store(id, m, files);
   // 첨부는 메일에 내려받기 링크로(메일 서비스가 첨부를 빼더라도 받을 수 있게). 받은 시각 앞에 넣음

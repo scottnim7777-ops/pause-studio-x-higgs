@@ -214,6 +214,9 @@ export function initConsult() {
     }
     fd.append('_page', `${location.origin}${location.pathname}`);
     fd.append('lang', T.lang);
+    // 이 방문이 어디서 왔는지(track.ts가 세션에 남겨 둠) — 서버가 메일에 "출처" 줄로 넣음
+    const src = sessionStorage.getItem('ps_src');
+    if (src) fd.append('_src', src);
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 60000);
     let ok = false;

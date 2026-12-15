@@ -617,7 +617,7 @@ function footer() {
     </div>
     <div class="ft-legal"><p class="ft-legal-h">${esc(f.legalLink)}</p><div class="body">${f.legal.map((l) => `<p>${esc(l)}</p>`).join('')}</div></div><!-- 2026-10-09 사용자: 법적 고지는 늘 펼쳐 둠 -->
     <p class="ft-en" lang="en">${esc(C.meta.aboutEn)}</p>
-    <div class="ft-bottom"><span>${esc(f.copyright)}</span><span>${esc(C.contact.address)} · ${esc(C.contact.nzbn)}</span></div>
+    <div class="ft-bottom"><span>${esc(f.copyright)}</span><span>${esc(C.contact.address)} · ${esc(C.contact.nzbn)}</span><span><a href="https://www.designrush.com/agency/website-design-development" target="_blank" rel="noopener">Find us on DesignRush</a></span></div>
   </div>
 </footer>`;
 }

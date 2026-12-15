@@ -95,7 +95,7 @@ function compose(body: Record<string, unknown>) {
   if (page) rows.push(['보낸 페이지', page]);
   const text = [`${consult.title}`, '', ...rows.map(([k, v]) => `■ ${k}\n${v}`)].join('\n');
   // 제목 앞 💻(2026-10-12 사용자: 메일함에서 눈에 잘 띄게)
-  return { subject: `💻 [PAUSE 상담${en ? ' · EN' : ''}] ${type} · ${name}${company ? ` (${company})` : ''}`, text, rows, replyTo: EMAIL_RE.test(email) ? email : undefined };
+  return { subject: `💻 [PAUSE 상담${en ? ' · EN' : ''}] ${type} · ${name}${company ? ` (${company})` : ''}`, text, rows, en, replyTo: EMAIL_RE.test(email) ? email : undefined };
 }
 
 async function viaSmtp(m: ReturnType<typeof compose>, files: Express.Multer.File[]) {
@@ -199,8 +199,10 @@ async function receipt(m: ReturnType<typeof compose>) {
       from: `"PAUSE Studio" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
       to: m.replyTo,
       replyTo: TO,
-      subject: '[PAUSE Studio] 상담 신청이 접수되었습니다',
-      text: ['안녕하세요, PAUSE Studio입니다.', '', '보내주신 상담 신청이 잘 접수되었습니다. 내용을 확인한 뒤 남겨주신 연락처로 직접 연락드리겠습니다.', '', '— 보내주신 내용 —', ...m.rows.map(([k, v]) => `■ ${k}\n${v}`), '', `급하신 경우: 카카오톡 cosmic0809 · ${TO}`].join('\n'),
+      subject: m.en ? '[PAUSE Studio] Your inquiry has been received' : '[PAUSE Studio] 상담 신청이 접수되었습니다',
+      text: m.en
+        ? ['Hi,', '', 'Thanks for reaching out — we\'ve received your inquiry and will contact you directly using the details you provided.', '', '— What you sent —', ...m.rows.map(([k, v]) => `■ ${k}\n${v}`), '', `For urgent matters: WhatsApp +64 20 488 7198 (wa.me/64204887198) · ${TO}`].join('\n')
+        : ['안녕하세요, PAUSE Studio입니다.', '', '보내주신 상담 신청이 잘 접수되었습니다. 내용을 확인한 뒤 남겨주신 연락처로 직접 연락드리겠습니다.', '', '— 보내주신 내용 —', ...m.rows.map(([k, v]) => `■ ${k}\n${v}`), '', `급하신 경우: 카카오톡 cosmic0809 · ${TO}`].join('\n'),
     });
   } catch (err) {
     console.error('접수 확인 메일 실패:', (err as Error).message);

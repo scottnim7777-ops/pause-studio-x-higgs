@@ -98,6 +98,11 @@ www.pause8studio.com
 - 79665와 동일한 제목·본문(아래 "사용자 수정 확정본")·첨부(`drafts/v38/pause-ad-thumb.gif`, `drafts/v42/pause-ad-1.jpg` `-2.jpg` `-3.jpg`) 그대로 재게시. 사용자 요청: "지난번 그대로".
 - 자동 입력 스크립트(이번 PC용, 경로 하드코딩돼 1회성): `C:/Users/rjsro/ego/koreapost-20261217/round-02.mjs`(채우기), `round-04.mjs`(제출).
 
+## 재게시 (2026-12-21)
+- 세일중 글번호 **79860** (https://www.nzkoreapost.com/bbs/board.php?bo_table=market_sale&wr_id=79860). 600포인트 1회 사용.
+- 79665/79785와 동일한 제목·본문("사용자 수정 확정본")·첨부(`drafts/v38/pause-ad-thumb.gif`, `drafts/v42/pause-ad-1.jpg` `-2.jpg` `-3.jpg`) 그대로 재게시. 사용자 요청: "nzkoreapost 광고 이전글 참고해서 올려. 이전에도 햇엇자나".
+- 자동 입력 스크립트(이번 PC용, 경로 하드코딩돼 1회성): `C:/Users/rjsro/ego/koreapost-20261221/round-04.mjs`(채우기), `round-06.mjs`(약관동의 체크 + 제출).
+
 ### 사용자 수정 확정본 (2026-12-10, 게시 후 사용자가 직접 고침)
 이유: 고객은 "웹사이트"·"홈페이지 제작"으로 검색하는데 제목에 "홈페이지"만 있어서 "웹사이트" 검색에 안 나옴 → 본문에 웹사이트를 한 번 넣음. 다음 게시도 이 형식으로.
 ```

@@ -118,3 +118,7 @@ www.pause8studio.com
 
 www.pause8studio.com
 ```
+
+## 재게시 (2026-12-27)
+- 세일중 글번호 **79966** (https://www.nzkoreapost.com/bbs/board.php?bo_table=market_sale&wr_id=79966). 600포인트 1회 사용.
+- 79860과 동일한 제목·본문(사용자 수정 확정본)·첨부(GIF + pause-ad-1~3.jpg). 사용자 요청: "세일중 저번처럼", "자동으로".
